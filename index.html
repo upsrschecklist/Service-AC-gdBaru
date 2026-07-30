@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servis & Pemeliharaan AC Gedung Baru | RS Hermina Solo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f766e;
+            --primary-hover: #115e59;
+            --accent: #0ea5e9;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #cbd5e1;
+            --danger: #ef4444;
+            --success: #10b981;
+        }
+
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: var(--bg-color); 
+            margin: 0; 
+            padding: 24px; 
+            color: var(--text-main); 
+            line-height: 1.5;
+        }
+
+        .container { 
+            max-width: 720px; 
+            margin: auto; 
+            background: var(--card-bg); 
+            padding: 32px; 
+            border-radius: 16px; 
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05); 
+        }
+
+        .header-brand {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .header-brand h4 {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--primary);
+            margin: 0 0 4px 0;
+            font-weight: 700;
+        }
+
+        h2 { 
+            text-align: center; 
+            color: var(--text-main); 
+            margin: 0 0 12px 0; 
+            font-size: 24px;
+        }
+
+        .status-koneksi { 
+            text-align: center; 
+            font-size: 13px; 
+            margin-bottom: 28px; 
+            color: var(--success); 
+            font-weight: 500;
+            background: #f0fdf4;
+            padding: 8px 12px;
+            border-radius: 9999px;
+            display: inline-block;
+            width: 100%;
+            box-sizing: border-box;
+            border: 1px solid #bbf7d0;
+        }
+
+        .form-group { 
+            margin-bottom: 20px; 
+        }
+
+        label { 
+            font-weight: 600; 
+            display: block; 
+            margin-bottom: 8px; 
+            font-size: 13px;
+            color: #475569;
+        }
+
+        input[type="text"], input[type="date"], input[type="time"], input[type="month"], select, textarea { 
+            width: 100%; 
+            padding: 12px 14px; 
+            border: 1.5px solid var(--border-color); 
+            border-radius: 10px; 
+            box-sizing: border-box; 
+            font-size: 14px; 
+            font-family: inherit;
+            background: #fff;
+            color: var(--text-main);
+            transition: all 0.2s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
+        }
+
+        .row-group { display: flex; gap: 16px; }
+        .row-group > div { flex: 1; }
+
+        /* Opsi Tombol Pilihan Foto */
+        .photo-options {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .btn-photo-opt {
+            flex: 1;
+            padding: 10px;
+            background: #f1f5f9;
+            color: var(--text-main);
+            border: 1.5px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s;
+            margin-top: 0;
+        }
+
+        .btn-photo-opt:hover {
+            background: #e2e8f0;
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .file-info {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-style: italic;
+            margin-top: 4px;
+        }
+
+        .target-box { background: #f0fdf4; border: 1.5px solid #bbf7d0; padding: 20px; border-radius: 12px; margin-bottom: 25px; text-align: center; }
+        .target-box h4 { margin-top: 0; margin-bottom: 6px; color: var(--primary); font-size: 15px; }
+        .target-status { font-size: 16px; font-weight: 700; color: #065f46; }
+
+        .ac-selection-box { background: #f8fafc; padding: 16px; border-radius: 12px; border: 1.5px solid #e2e8f0; margin-bottom: 12px; max-height: 260px; overflow-y: auto; }
+        .ac-item-row { display: flex; align-items: center; justify-content: space-between; background: #fff; padding: 12px 14px; border-radius: 8px; border: 1.5px solid #e2e8f0; margin-bottom: 8px; transition: border-color 0.2s; }
+        .ac-item-row:hover { border-color: var(--primary); }
+        .ac-label { font-weight: 600; color: var(--text-main); font-size: 14px; display: flex; align-items: center; gap: 10px; cursor: pointer; flex: 1; }
+        .ac-label input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer; }
+        
+        .badge-status { font-size: 11px; padding: 4px 10px; border-radius: 9999px; font-weight: 600; }
+        .badge-belum { background: #f1f5f9; color: var(--text-muted); border: 1px solid #cbd5e1; }
+        .badge-sisa { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+        .badge-clear { background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
+
+        .reopen-box { background: #fffbeb; border: 1.5px solid #fde68a; padding: 12px 16px; border-radius: 10px; margin-bottom: 20px; font-size: 13px; color: #92400e; display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 600; }
+        .reopen-box input[type="checkbox"] { width: 18px; height: 18px; accent-color: #d97706; cursor: pointer; }
+
+        .servis-section { background: #f8fafc; padding: 16px; border-radius: 12px; border: 1.5px solid #e2e8f0; margin-bottom: 20px; }
+        .servis-section h4 { margin-top: 0; margin-bottom: 12px; color: var(--primary); font-size: 14px; border-bottom: 1.5px solid #e2e8f0; padding-bottom: 6px; font-weight: 700; }
+        .check-grid { display: grid; grid-template-columns: 1fr; gap: 8px; font-size: 13px; }
+        .check-item { display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 600; background: #fff; padding: 10px 14px; border-radius: 8px; border: 1.5px solid #e2e8f0; color: #475569; transition: border-color 0.2s; }
+        .check-item:hover { border-color: var(--primary); }
+        .check-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--primary); }
+
+        button { width: 100%; padding: 14px; background: var(--primary); color: white; border: none; border-radius: 10px; font-size: 15px; cursor: pointer; font-weight: 600; margin-top: 10px; transition: background 0.2s, transform 0.1s; }
+        button:hover { background: var(--primary-hover); }
+        button:active { transform: scale(0.99); }
+        button:disabled { background: #cbd5e1; cursor: not-allowed; }
+        
+        .action-box { background: #f0fdf4; padding: 20px; border-radius: 12px; margin-bottom: 24px; border: 1.5px solid #bbf7d0; margin-top: 32px;}
+        .btn-pdf { background: #dc2626; margin-top: 12px;}
+        .btn-pdf:hover { background: #b91c1c; }
+
+        .lantai-group-header { background: var(--primary); color: white; padding: 12px 18px; border-radius: 10px; font-weight: 700; margin-top: 32px; margin-bottom: 16px; font-size: 15px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
+        .history-card { border: 1.5px solid #e2e8f0; padding: 16px; border-radius: 12px; margin-bottom: 16px; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.02);}
+        .history-card img { max-width: 80px; height: 80px; border-radius: 8px; margin-right: 6px; margin-top: 8px; object-fit: cover; border: 1.5px solid #e2e8f0;}
+        .history-header { font-weight: 700; border-bottom: 1.5px solid #f1f5f9; padding-bottom: 8px; margin-bottom: 10px; color: var(--primary); font-size: 14px; display: flex; justify-content: space-between; align-items: center;}
+        
+        .log-section { margin-bottom: 8px; font-size: 13px; line-height: 1.5; color: #475569; }
+        .loading-text { text-align: center; color: var(--text-muted); font-style: italic; padding: 20px; }
+
+        #printArea { display: none; }
+        @media print {
+            body { background: white; padding: 0; margin: 0; }
+            .container { display: none; }
+            #printArea { display: block; width: 100%; font-size: 8px; }
+            
+            #printArea h2 { text-align: center; margin: 0 0 2px 0; font-size: 11px; color: #0f766e; }
+            #printArea p { text-align: center; margin: 0 0 6px 0; font-size: 8px; }
+            
+            .pdf-summary-box { background: #f0fdf4 !important; -webkit-print-color-adjust: exact; border: 1px solid #bbf7d0; padding: 4px 8px; margin-bottom: 6px; text-align: center; font-weight: bold; font-size: 8.5px; color: #065f46; border-radius: 4px; }
+
+            .pdf-rekap-table { width: 100%; border-collapse: collapse; margin-bottom: 6px; font-size: 7.5px; }
+            .pdf-rekap-table th, .pdf-rekap-table td { border: 1px solid #cbd5e1; padding: 4px; text-align: center; }
+            .pdf-rekap-table th { background-color: #0f766e !important; -webkit-print-color-adjust: exact; color: white; font-weight: bold; }
+
+            .pdf-lantai-title { background: #0f766e !important; color: white !important; -webkit-print-color-adjust: exact; padding: 4px 8px; font-weight: bold; font-size: 9px; margin-top: 8px; margin-bottom: 4px; border-radius: 4px; }
+            
+            .pdf-grid-container { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 6px; }
+            .pdf-grid-box { border: 1.5px solid #cbd5e1; padding: 6px; border-radius: 4px; background: #fff; font-size: 7.5px; line-height: 1.3; break-inside: avoid; }
+            .pdf-grid-header { font-weight: bold; border-bottom: 1px solid #e2e8f0; padding-bottom: 2px; margin-bottom: 3px; color: #0f766e; font-size: 8.5px; }
+            
+            .pdf-foto-container { display: flex; flex-wrap: wrap; gap: 3px; justify-content: center; margin-top: 4px; }
+            #printArea img { width: 32px; height: 32px; object-fit: cover; border-radius: 2px; border: 1px solid #cbd5e1; }
+            
+            @page { size: A4 potret; margin: 5mm; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-brand">
+        <h4>RS Hermina Solo</h4>
+        <h2>Laporan Servis AC Gedung Baru</h2>
+    </div>
+    
+    <div class="status-koneksi" id="statusInfo">Mengambil data dari server... 🔄</div>
+
+    <form id="formAc">
+        <div class="row-group">
+            <div class="form-group">
+                <label>Tanggal Pengerjaan</label>
+                <input type="date" id="tanggal" required onchange="renderFormDanRiwayat()">
+            </div>
+            <div class="form-group">
+                <label>Jam Pengerjaan</label>
+                <input type="time" id="jam" required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Pilih Lantai / Area Gedung Baru</label>
+            <select id="pilihLantai" required onchange="renderDaftarAcLantai()">
+                <option value="Lantai 1">Lantai 1</option>
+                <option value="Lantai 2">Lantai 2</option>
+                <option value="Lantai 3">Lantai 3</option>
+                <option value="Lantai 4">Lantai 4</option>
+                <option value="Rooftop">Rooftop</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Pilih Unit AC yang Diservis:</label>
+            <div class="ac-selection-box" id="listUnitAcContainer">
+                <p class="loading-text">Memuat daftar unit...</p>
+            </div>
+            
+            <label class="reopen-box">
+                <input type="checkbox" id="chkReopen" onchange="renderDaftarAcLantai()"> 
+                ⚠️ Tampilkan kembali AC yang sudah Clear (Untuk Servis Ulang / Kendala Susulan)
+            </label>
+        </div>
+
+        <div class="servis-section" id="sectionIndoor">
+            <h4>🔵 Pengecekan Indoor (Pilih Sesuai Kebutuhan)</h4>
+            <div class="check-grid">
+                <label class="check-item"><input type="checkbox" name="optIndoor" value="Pembersihan Filter"> Pembersihan Filter</label>
+                <label class="check-item"><input type="checkbox" name="optIndoor" value="Pembersihan Unit"> Pembersihan Unit</label>
+                <label class="check-item"><input type="checkbox" name="optIndoor" value="Servis Turun"> Servis Turun</label>
+                <label class="check-item"><input type="checkbox" name="optIndoor" value="Servis Error"> Servis Error (Perbaikan)</label>
+            </div>
+        </div>
+
+        <div class="servis-section" id="sectionOutdoor">
+            <h4>🟠 Pengecekan Outdoor (Pilih Sesuai Kebutuhan)</h4>
+            <div class="check-grid">
+                <label class="check-item"><input type="checkbox" name="optOutdoor" value="Pembersihan Unit"> Pembersihan Unit</label>
+                <label class="check-item"><input type="checkbox" name="optOutdoor" value="Servis Error"> Servis Error (Perbaikan)</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Keterangan / Masalah / Kendala (Opsional)</label>
+            <textarea id="keterangan" rows="2" placeholder="Tuliskan jika ada kendala susulan atau masalah pada AC..."></textarea>
+        </div>
+        
+        <!-- Input Bukti Foto dengan 2 Opsi -->
+        <div class="form-group">
+            <label id="labelFoto">Bukti Foto Servis / Perbaikan AC <small style="color: var(--danger); font-weight: normal;" id="noteFotoWajib">(Wajib diunggah)</small></label>
+            <div class="photo-options">
+                <button type="button" class="btn-photo-opt" onclick="triggerCamera()">📸 Ambil Foto Langsung</button>
+                <button type="button" class="btn-photo-opt" onclick="triggerGallery()">🖼️ Pilih di Galeri</button>
+            </div>
+            <input type="file" id="fotoKamera" accept="image/*" capture="environment" style="display: none;" onchange="handleFileSelect(this)">
+            <input type="file" id="fotoGaleri" accept="image/*" style="display: none;" onchange="handleFileSelect(this)">
+            
+            <div class="file-info" id="fileInfoText">Belum ada foto yang dipilih. *Jika unit ini sudah pernah diunggah fotonya sebelumnya, foto tetap disarankan dilampirkan untuk bukti perbaikan kendala baru.</div>
+        </div>
+        
+        <button type="submit" id="btnSubmit">🚀 Simpan & Submit Servis AC</button>
+    </form>
+
+    <div class="action-box">
+        <label>Unduh Laporan PDF Bulanan Servis AC</label>
+        <input type="month" id="filterBulan" onchange="renderFormDanRiwayat()">
+        <button class="btn-pdf" onclick="printPDF()">🖨️ Cetak / Simpan PDF Bulanan (1 Lembar)</button>
+    </div>
+    
+    <div class="target-box" id="targetBoxContainer">
+        <h4>🎯 Status Target Servis Bulanan</h4>
+        <div class="target-status" id="targetStatusText">Menghitung target...</div>
+    </div>
+
+    <h3 style="color: var(--text-main); text-align: center; margin-top: 36px; font-size: 18px; font-weight: 700;">Riwayat Detail & Masalah per Unit AC</h3>
+    <div id="historyContainer">
+        <p class="loading-text">Sedang memuat data riwayat...</p>
+    </div>
+</div>
+
+<div id="printArea">
+    <h2>RS HERMINA SOLO — LAPORAN PEMELIHARAAN & SERVIS AC GEDUNG BARU</h2>
+    <p id="printSubtitle">Periode Bulan: -</p>
+    <div id="printSummaryContainer"></div>
+    <div id="printContentArea"></div>
+</div>
+
+<script>
+    // ⬇️ MASUKKAN URL GOOGLE SCRIPT ANDA DI SINI ⬇️
+    const URL_GOOGLE_SCRIPT = "https://script.google.com/macros/s/AKfycbzBM4uHwhrB2OXIxm4kExQSLEbxxn4DU37wUGHsW2HqOXeyTMSXPabVMlgnXFCxfgzB-A/exec";
+    
+    let globalData = [];
+    let selectedFile = null;
+
+    const masterAcGedungBaru = {
+        "Lantai 1": ["Monitor A (split 2pk)", "Monitor B (split 2pk)"],
+        "Lantai 2": [
+            "Laboratorium sample (SPILT 2PK)", "Laboratorium operator (SPILT 3/4PK)", "Laboratorium bank darah (SPILT 3/4PK)", "Laboratorium kain (SPILT 3/4PK)", "Poli urologi (SPILT 1.5PK)", "Poli obgyn 1 (SPILT 1.5PK)", "Poli obgyn 2 (SPILT 1.5PK)", "Ruang menyusui (SPILT 3/4PK)","Poli anak 1 (SPILT  1PK)", "Poli anak 2 (SPILT 1PK)","Ruang dokter: (SPILT – 3/4PK)", "Poli jiwa (SPILT 2PK", "Poli mata: SPILT 1PK)", "Poli jantung (SPILT 1PK)", "Poli penyakit dalam (SPILT 1PK)", "Poli paru (SPILT 1PK)", "Poli THT (SPILT 1PK)", "Poli gigi (SPILT – 2PK)", "Poli gigi 2 (SPILT 2PK)", "Ruang tindakan (SPILT 1PK)", "Ruang konseling (SPILT 3/4PK)", "Ruang racik farmasi (SPILT 2PK)", "Ruang farmasi (SPILT 2PK)", "Ruang kasir (SPILT 1.5 PK)", "R. Tunggu selatan 1 (Cassette 4PK)", "R. Tunggu selatan 2 (Cassette 4PK)", "R. Tunggu selatan 3 (Cassette 4PK)", "R. Tunggu timur 1 (Cassette 4PK)", "R. Tunggu timur 2 (Cassette 4PK)", "R. Tunggu timur 3 (Cassette 4PK)", "Play ground (Cassette 4PK)","Lorong depan lift (Cassette 4PK)","depan FO (Cassette 4PK)"
+        ],
+        "Lantai 3": [
+            "NICU LORONG NS A | Cassette_4PK", "NICU LORONG NS B | Cassette_4PK", " NICU A (SPILT 2PK)", "NICU B (SPILT 2PK)", "NICU Perina A | Cassette_4PK", "NICU Perina B | Cassette_4PK","NICU Ruang menyusui (SPILT 3/4PK)", "Ruang tunggu ICU: (SPILT 2PK)", "Ruang tunggu padma: (SPILT 1PK)", "Ruang RO A (SPILT 2PK)", "Ruang RO B (SPILT 2PK)", "Gudang obat (SPILT 3/4PK)", "Ruang dokter (SPILT 1PK)", " ICU Ruang info consen (SPILT 3/4PK)", "ICU 317A (SPILT 2PK)", "ICU 317B (SPILT 2PK)", "ICU 317C (SPILT 2PK)", "ICU 319A (SPILT 2PK)", "ICU 319B (SPILT 2PK)", "R. Isolasi 321 (SPILT 1.5PK)", "R. Isolasi 323 (SPILT 1.5PK)", "ICU 325A (SPILT 2PK)", "ICU 325B (SPILT 2PK)", "ICU 327A (SPILT 2PK)", "ICU 327B (SPILT 2PK)", "PICU 329 (SPILT 2PK)", "PICU 331 (SPILT 2PK)", "ICU 332: (SPILT 2PK)", "ICU 333 (SPILT 2PK)", "Panel UPS lt3 (Split 2PK)", "Lorong ICU barat | Cassette_3PK", "Lorong ICU timur | Cassette_4PK", "Lorong depan lift | Cassette_3PK", "Lorong depan ruang tunggu | Cassette_3PK", 
+        ],
+        "Lantai 4": [
+            "Farmasi ruang racik (SPILT 1.5PK)", "Farmasi penerimaan obat (SPILT 2PK)", "Farmasi obat selatan (SPILT 1PK)", "Farmasi obat selatan | Cassette_4PK", "Kamar 430 (SPILT 2PK)", "Kamar 432 (SPILT 2PK)", "Kamar 433 (SPILT 2PK)", "Kamar 434 (SPILT 2PK)", "Kamar 435 (SPILT 2PK)", "Kamar 436 (SPILT 2PK)", "Kamar 437 A (SPILT 1PK)", "Kamar 437 B (SPILT 1PK)", "Kamar 438 (SPILT 2PK)", "Kamar 439 A (SPILT 1PK)", "Kamar 439 B (SPILT 2PK)", "Kamar isolasi 440 (SPILT 1.5PK)", "Kamar 441 (SPILT 2PK)", "Kamar 443 (SPILT 2PK)", "Kamar 444 (SPILT 2PK)", "Kamar 445 (SPILT 2PK)", "Kamar 446 (SPILT 2PK)", "Kamar 447 (SPILT 2PK)", "Kamar 448 (SPILT 2PK)", "Lorong timur | Cassette_4PK", "Lorong selatan | Cassette_4PK", "Lorong barat | Cassette_4PK", "Lorong utara | Cassette _4PK", "Lorong depan isolasi | Cassette 4_PK",
+        ],
+        "Rooftop": ["Rumah lift (SPILT 1.5PK)"]
+    };
+
+    let totalSemuaKomponen = 0;
+    for (let lnt in masterAcGedungBaru) {
+        totalSemuaKomponen += (masterAcGedungBaru[lnt].length * 2);
+    }
+
+    document.getElementById('tanggal').valueAsDate = new Date();
+    const now = new Date();
+    document.getElementById('jam').value = now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
+    document.getElementById('filterBulan').value = now.getFullYear() + '-' + (now.getMonth() + 1).toString().padStart(2, '0');
+
+    function triggerCamera() {
+        document.getElementById('fotoKamera').click();
+    }
+
+    function triggerGallery() {
+        document.getElementById('fotoGaleri').click();
+    }
+
+    function handleFileSelect(input) {
+        if (input.files && input.files[0]) {
+            selectedFile = input.files[0];
+            document.getElementById('fileInfoText').innerText = "✔️ File terpilih: " + selectedFile.name;
+            document.getElementById('fileInfoText').style.color = "var(--success)";
+        }
+    }
+
+    function formatTglSimpel(tglDb) {
+        if (!tglDb) return "-";
+        if (tglDb.includes('T')) tglDb = tglDb.split('T')[0];
+        if (tglDb.includes('-')) {
+            const parts = tglDb.split('-');
+            if (parts.length === 3) return `${parts[2]}/${parts[1]}/${parts[0]}`;
+        }
+        return tglDb;
+    }
+
+    function formatJamSimpel(jamDb) {
+        if (!jamDb) return "-";
+        if (jamDb.includes('T') || jamDb.includes('1899')) {
+            const dateObj = new Date(jamDb);
+            return `${dateObj.getHours().toString().padStart(2, '0')}:${dateObj.getMinutes().toString().padStart(2, '0')}`;
+        }
+        if (jamDb.split(':').length === 3) {
+            const parts = jamDb.split(':');
+            return `${parts[0]}:${parts[1]}`;
+        }
+        return jamDb;
+    }
+
+    function getBase64Image(file, callback) {
+        if (!file) return callback("");
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const img = new Image();
+            img.onload = function() {
+                const canvas = document.createElement('canvas');
+                const ctx = canvas.getContext('2d');
+                canvas.width = 300; 
+                canvas.height = (img.height / img.width) * 300;
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                callback(canvas.toDataURL('image/jpeg', 0.5));
+            };
+            img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function loadDataFromServer() {
+        if(URL_GOOGLE_SCRIPT === "GANTI_DENGAN_URL_ANDA_DI_SINI") {
+            document.getElementById('statusInfo').innerText = "⚠️ URL Google Script Belum Dimasukkan!";
+            document.getElementById('statusInfo').style.color = "#dc2626";
+            document.getElementById('statusInfo').style.background = "#fef2f2";
+            document.getElementById('statusInfo').style.borderColor = "#fecaca";
+            return;
+        }
+
+        fetch(URL_GOOGLE_SCRIPT)
+            .then(response => response.json())
+            .then(data => {
+                globalData = data;
+                renderFormDanRiwayat();
+                document.getElementById('statusInfo').innerText = "✔️ Terhubung dengan Server (Google Sheets)";
+            })
+            .catch(error => {
+                document.getElementById('statusInfo').innerText = "❌ Gagal memuat data. Cek koneksi internet.";
+                document.getElementById('statusInfo').style.color = "#dc2626";
+                document.getElementById('statusInfo').style.background = "#fef2f2";
+                document.getElementById('statusInfo').style.borderColor = "#fecaca";
+            });
+    }
+
+    function cekKewajibanFoto() {
+        const lantaiPilih = document.getElementById('pilihLantai').value;
+        const selectedBulanFilter = document.getElementById('filterBulan').value;
+        
+        let selectedUnits = [];
+        document.querySelectorAll('input[name="unitAcPilih"]:checked').forEach((cb) => {
+            selectedUnits.push(cb.value);
+        });
+
+        let sudahAdaFoto = false;
+        
+        globalData.forEach(item => {
+            if (item.tanggal && item.tanggal.startsWith(selectedBulanFilter)) {
+                if (item.foto && item.foto.length > 20) {
+                    if (item.unitAc && item.unitAc.includes(lantaiPilih)) {
+                        let listUnit = item.unitAc.split(', ');
+                        listUnit.forEach(u => {
+                            if(u.startsWith(lantaiPilih + " -")) {
+                                let namaUnitClean = u.replace(lantaiPilih + " - ", "");
+                                if (selectedUnits.includes(namaUnitClean)) {
+                                    sudahAdaFoto = true;
+                                }
+                            }
+                        });
+                    }
+                }
+            }
+        });
+
+        if (sudahAdaFoto && !document.getElementById('chkReopen').checked) {
+            document.getElementById('noteFotoWajib').innerText = "(Opsional - Foto sudah dilampirkan sebelumnya)";
+        } else {
+            document.getElementById('noteFotoWajib').innerText = "(Wajib diunggah)";
+        }
+    }
+
+    function renderDaftarAcLantai() {
+        const lantaiPilih = document.getElementById('pilihLantai').value;
+        const container = document.getElementById('listUnitAcContainer');
+        container.innerHTML = '';
+
+        const selectedBulanFilter = document.getElementById('filterBulan').value;
+        const isReopenMode = document.getElementById('chkReopen').checked;
+        
+        let statusServisMap = {}; 
+        
+        globalData.forEach(item => {
+            if (item.tanggal && item.tanggal.startsWith(selectedBulanFilter)) {
+                if (item.unitAc && item.unitAc.includes(lantaiPilih)) {
+                    let listUnit = item.unitAc.split(', ');
+                    listUnit.forEach(u => {
+                        if(u.startsWith(lantaiPilih + " -")) {
+                            let namaUnitClean = u.replace(lantaiPilih + " - ", "");
+                            
+                            if (!statusServisMap[namaUnitClean]) {
+                                statusServisMap[namaUnitClean] = { indoor: false, outdoor: false };
+                            }
+                            if (item.itemIndoor && item.itemIndoor !== "Tidak ada") {
+                                statusServisMap[namaUnitClean].indoor = true;
+                            }
+                            if (item.itemOutdoor && item.itemOutdoor !== "Tidak ada") {
+                                statusServisMap[namaUnitClean].outdoor = true;
+                            }
+                        }
+                    });
+                }
+            }
+        });
+        const daftarUnitLantai = masterAcGedungBaru[lantaiPilih] || [];
+        let unitAktif = [];
+
+        daftarUnitLantai.forEach(unit => {
+            let stat = statusServisMap[unit] || { indoor: false, outdoor: false };
+            if (!isReopenMode && stat.indoor && stat.outdoor) return; 
+            unitAktif.push({ nama: unit, status: stat });
+        });
+
+        if (unitAktif.length === 0 && !isReopenMode) {
+            container.innerHTML = `<p style="color: var(--success); font-weight: bold; text-align: center; margin: 5px;">🎉 Semua unit AC di ${lantaiPilih} sudah tuntas 100% bulan ini!</p>`;
+            cekKewajibanFoto();
+            return;
+        }
+
+        unitAktif.forEach(obj => {
+            let badgeText = "Belum Diservis";
+            let badgeClass = "badge-belum";
+            if (obj.status.indoor && !obj.status.outdoor) {
+                badgeText = "Sisa: Outdoor Saja";
+                badgeClass = "badge-sisa";
+            } else if (!obj.status.indoor && obj.status.outdoor) {
+                badgeText = "Sisa: Indoor Saja";
+                badgeClass = "badge-sisa";
+            } else if (obj.status.indoor && obj.status.outdoor) {
+                badgeText = "✔️ Clear (Servis Ulang)";
+                badgeClass = "badge-clear";
+            }
+
+            container.innerHTML += `
+                <div class="ac-item-row">
+                    <label class="ac-label">
+                        <input type="checkbox" name="unitAcPilih" value="${obj.nama}" onchange="cekKewajibanFoto()"> ${obj.nama}
+                    </label>
+                    <span class="badge-status ${badgeClass}">${badgeText}</span>
+                </div>
+            `;
+        });
+        
+        cekKewajibanFoto();
+    }
+
+    function renderFormDanRiwayat() {
+        renderDaftarAcLantai();
+        const container = document.getElementById('historyContainer');
+        container.innerHTML = '';
+        const selectedBulan = document.getElementById('filterBulan').value;
+        
+        let dataBulanIni = globalData.filter(item => item.tanggal && item.tanggal.startsWith(selectedBulan));
+        dataBulanIni.sort((a, b) => new Date(a.tanggal) - new Date(b.tanggal));
+        
+        let komponenTuntasBulanIni = 0;
+        dataBulanIni.forEach(item => {
+            let listU = item.unitAc ? item.unitAc.split(', ') : [];
+            let jmlUnit = listU.length || 1; 
+
+            if(item.itemIndoor && item.itemIndoor !== "Tidak ada") komponenTuntasBulanIni += (1 * jmlUnit);
+            if(item.itemOutdoor && item.itemOutdoor !== "Tidak ada") komponenTuntasBulanIni += (1 * jmlUnit);
+        });
+
+        let persentase = Math.round((komponenTuntasBulanIni / totalSemuaKomponen) * 100);
+        if(persentase > 100) persentase = 100;
+
+        let statusTargetHtml = ``;
+        if (komponenTuntasBulanIni >= totalSemuaKomponen) {
+            statusTargetHtml = `<span style="color: var(--success);">✨ TERCAPAI 100% (${komponenTuntasBulanIni} / ${totalSemuaKomponen} Pengerjaan)</span>`;
+        } else {
+            statusTargetHtml = `<span style="color: #d97706;">🔄 BERPROSES: ${komponenTuntasBulanIni} dari ${totalSemuaKomponen} Pengerjaan (${persentase}%)</span>`;
+        }
+        document.getElementById('targetStatusText').innerHTML = statusTargetHtml;
+
+        let statusMapRekap = {};
+        dataBulanIni.forEach(item => {
+            if (item.unitAc) {
+                let listU = item.unitAc.split(', ');
+                listU.forEach(u => {
+                    if (!statusMapRekap[u]) statusMapRekap[u] = { indoor: false, outdoor: false };
+                    if (item.itemIndoor && item.itemIndoor !== "Tidak ada") statusMapRekap[u].indoor = true;
+                    if (item.itemOutdoor && item.itemOutdoor !== "Tidak ada") statusMapRekap[u].outdoor = true;
+                });
+            }
+        });
+
+        let htmlRekap = `
+            <div style="background: #fff; padding: 20px; border-radius: 12px; border: 1.5px solid #e2e8f0; margin-bottom: 25px;">
+                <h4 style="margin-top: 0; color: var(--primary); border-bottom: 2px solid #f1f5f9; padding-bottom: 10px; margin-bottom: 15px; font-weight: 700;">📊 Rekap Status per Unit (Indoor & Outdoor)</h4>
+        `;
+
+        for (let lantai in masterAcGedungBaru) {
+            htmlRekap += `
+                <div style="font-weight: 700; font-size: 14px; margin-top: 18px; margin-bottom: 8px; color: var(--primary);">🏢 ${lantai}</div>
+                <table style="width: 100%; border-collapse: collapse; font-size: 11px; margin-bottom: 8px;">
+                    <thead style="background: #f8fafc;">
+                        <tr>
+                            <th style="padding: 10px 14px; border: 1.5px solid #e2e8f0; text-align: left; width: 60%;">Unit AC</th>
+                            <th style="padding: 10px 14px; border: 1.5px solid #e2e8f0; text-align: center; width: 20%;">Indoor</th>
+                            <th style="padding: 10px 14px; border: 1.5px solid #e2e8f0; text-align: center; width: 20%;">Outdoor</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+            masterAcGedungBaru[lantai].forEach(unit => {
+                let key = `${lantai} - ${unit}`;
+                let stat = statusMapRekap[key] || { indoor: false, outdoor: false };
+                let inCheck = stat.indoor ? '<span style="color: var(--success); font-weight: bold;">✔️ Tuntas</span>' : '<span style="color: var(--danger);">❌ Belum</span>';
+                let outCheck = stat.outdoor ? '<span style="color: var(--success); font-weight: bold;">✔️ Tuntas</span>' : '<span style="color: var(--danger);">❌ Belum</span>';
+
+                htmlRekap += `
+                    <tr>
+                        <td style="padding: 8px 12px; border: 1.5px solid #e2e8f0;">${unit}</td>
+                        <td style="padding: 8px 12px; border: 1.5px solid #e2e8f0; text-align: center;">${inCheck}</td>
+                        <td style="padding: 8px 12px; border: 1.5px solid #e2e8f0; text-align: center;">${outCheck}</td>
+                    </tr>
+                `;
+            });
+            htmlRekap += `</tbody></table>`;
+        }
+        htmlRekap += `</div>`;
+        container.innerHTML += htmlRekap;
+
+        let historyByLantai = {};
+        for (let lantai in masterAcGedungBaru) {
+            historyByLantai[lantai] = {};
+            masterAcGedungBaru[lantai].forEach(unitName => {
+                historyByLantai[lantai][unitName] = {
+                    unitName: unitName,
+                    indoorLogs: [],
+                    outdoorLogs: [],
+                    fotos: []
+                };
+            });
+        }
+
+        dataBulanIni.forEach(item => {
+            let units = item.unitAc ? item.unitAc.split(', ') : [];
+            let tglWaktuStr = `${formatTglSimpel(item.tanggal)} Jam ${formatJamSimpel(item.jam)}`;
+
+            units.forEach(u => {
+                let foundLantai = "Lantai 1";
+                for (let lnt in masterAcGedungBaru) {
+                    if (u.startsWith(lnt + " -")) { 
+                        foundLantai = lnt;
+                        break;
+                    }
+                }
+                
+                let cleanUnitName = u.replace(foundLantai + " - ", "").trim();
+
+                if (historyByLantai[foundLantai] && historyByLantai[foundLantai][cleanUnitName]) {
+                    let targetUnit = historyByLantai[foundLantai][cleanUnitName];
+                    
+                    if (item.itemIndoor && item.itemIndoor !== "Tidak ada") {
+                        targetUnit.indoorLogs.push({
+                            waktu: tglWaktuStr,
+                            tindakan: item.itemIndoor,
+                            keterangan: item.keterangan || "-"
+                        });
+                    }
+                    
+                    if (item.itemOutdoor && item.itemOutdoor !== "Tidak ada") {
+                        targetUnit.outdoorLogs.push({
+                            waktu: tglWaktuStr,
+                            tindakan: item.itemOutdoor,
+                            keterangan: item.keterangan || "-"
+                        });
+                    }
+
+                    if (item.foto && item.foto.length > 20) {
+                        targetUnit.fotos.push(item.foto);
+                    }
+                }
+            });
+        });
+
+        let htmlRiwayatLantai = '';
+        for (let lantai in historyByLantai) {
+            let unitsMap = historyByLantai[lantai];
+            let activeUnits = Object.values(unitsMap).filter(d => d.indoorLogs.length > 0 || d.outdoorLogs.length > 0);
+            
+            if (activeUnits.length === 0) continue;
+
+            htmlRiwayatLantai += `<div class="lantai-group-header">🏢 ${lantai} <span>${activeUnits.length} Unit Tercatat</span></div>`;
+
+            activeUnits.forEach(data => {
+                let indoorHtml = data.indoorLogs.length > 0 
+                    ? data.indoorLogs.map(l => `<div style="background:#f8fafc; padding:8px 10px; margin-bottom:4px; border-radius:6px; border-left:3px solid var(--primary);"><b>[${l.waktu}]</b> ${l.tindakan} <br><span style="color:var(--danger); font-size:12px;">Kendala: ${l.keterangan}</span></div>`).join('') 
+                    : `<span style="color: var(--danger);">❌ Belum Diservis</span>`;
+                
+                let outdoorHtml = data.outdoorLogs.length > 0 
+                    ? data.outdoorLogs.map(l => `<div style="background:#f8fafc; padding:8px 10px; margin-bottom:4px; border-radius:6px; border-left:3px solid #f59e0b;"><b>[${l.waktu}]</b> ${l.tindakan} <br><span style="color:var(--danger); font-size:12px;">Kendala: ${l.keterangan}</span></div>`).join('') 
+                    : `<span style="color: var(--danger);">❌ Belum Diservis</span>`;
+
+                let fotoHtml = data.fotos.length > 0 
+                    ? `<div style="margin-top: 8px;">${data.fotos.map(f => `<img src="${f}" alt="Foto Bukti">`).join('')}</div>`
+                    : `<div style="font-size: 12px; color: var(--text-muted); margin-top: 6px; font-style: italic;">[Tidak ada foto]</div>`;
+
+                let isTuntas = (data.indoorLogs.length > 0 && data.outdoorLogs.length > 0);
+                let badgeTuntas = isTuntas 
+                    ? `<span style="background: var(--success); color: white; padding: 4px 10px; border-radius: 9999px; font-size: 11px; font-weight: 600;">Tuntas</span>`
+                    : `<span style="background: #f59e0b; color: white; padding: 4px 10px; border-radius: 9999px; font-size: 11px; font-weight: 600;">Parsial</span>`;
+
+                htmlRiwayatLantai += `
+                    <div class="history-card">
+                        <div class="history-header">
+                            <span>🔧 ${data.unitName}</span>
+                            ${badgeTuntas}
+                        </div>
+                        <div class="log-section"><b>🔵 Riwayat Indoor:</b><br>${indoorHtml}</div>
+                        <div class="log-section" style="margin-top:10px;"><b>🟠 Riwayat Outdoor:</b><br>${outdoorHtml}</div>
+                        <div style="margin-top:10px;"><b>📸 Dokumentasi Foto:</b>${fotoHtml}</div>
+                    </div>
+                `;
+            });
+        }
+
+        container.innerHTML += htmlRiwayatLantai;
+    }
+
+    document.getElementById('formAc').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        let lantaiAktif = document.getElementById('pilihLantai').value;
+        let selectedUnits = [];
+        document.querySelectorAll('input[name="unitAcPilih"]:checked').forEach((checkbox) => {
+            selectedUnits.push(checkbox.value);
+        });
+
+        if(selectedUnits.length === 0) {
+            return alert('Pilih minimal 1 unit AC yang diservis!');
+        }
+
+        let indoorArr = [];
+        document.querySelectorAll('input[name="optIndoor"]:checked').forEach((cb) => {
+            indoorArr.push(cb.value);
+        });
+
+        let outdoorArr = [];
+        document.querySelectorAll('input[name="optOutdoor"]:checked').forEach((cb) => {
+            outdoorArr.push(cb.value);
+        });
+
+        if (indoorArr.length === 0 && outdoorArr.length === 0) {
+            return alert('Harap centang minimal salah satu item di Indoor atau Outdoor!');
+        }
+
+        let indoorStr = indoorArr.length > 0 ? indoorArr.join(', ') : 'Tidak ada';
+        let outdoorStr = outdoorArr.length > 0 ? outdoorArr.join(', ') : 'Tidak ada';
+
+        const btn = document.getElementById('btnSubmit');
+        btn.innerText = "⏳ Sedang mengirim...";
+        btn.disabled = true;
+
+        getBase64Image(selectedFile, function(base64Foto) {
+            let unitGabungan = selectedUnits.map(u => `${lantaiAktif} - ${u}`).join(', ');
+
+            const data = {
+                tanggal: document.getElementById('tanggal').value,
+                jam: document.getElementById('jam').value,
+                unitAc: unitGabungan,
+                itemIndoor: indoorStr,
+                itemOutdoor: outdoorStr,
+                keterangan: document.getElementById('keterangan').value,
+                foto: base64Foto
+            };
+
+            fetch(URL_GOOGLE_SCRIPT, {
+                method: 'POST',
+                mode: 'no-cors',
+                body: JSON.stringify(data)
+            })
+            .then(() => {
+                alert('Berhasil! Data Servis AC tersimpan.');
+                document.getElementById('formAc').reset();
+                document.getElementById('tanggal').valueAsDate = new Date();
+                document.getElementById('chkReopen').checked = false;
+                selectedFile = null;
+                document.getElementById('fileInfoText').innerText = "Belum ada foto yang dipilih.";
+                document.getElementById('fileInfoText').style.color = "var(--text-muted)";
+                
+                btn.innerText = "🚀 Simpan & Submit Servis AC";
+                btn.disabled = false;
+                
+                document.getElementById('historyContainer').innerHTML = '<p class="loading-text">Memperbarui riwayat dari server...</p>';
+                setTimeout(loadDataFromServer, 2000); 
+            })
+            .catch(error => {
+                alert('Gagal mengirim data. Pastikan ada sinyal internet.');
+                btn.innerText = "🚀 Simpan & Submit Servis AC";
+                btn.disabled = false;
+            });
+        });
+    });
+
+    function printPDF() {
+        const filterBulan = document.getElementById('filterBulan').value; 
+        if(!filterBulan) return alert('Pilih bulan terlebih dahulu!');
+        
+        const dataBulanIni = globalData.filter(item => item.tanggal && item.tanggal.startsWith(filterBulan));
+        if(dataBulanIni.length === 0) return alert('Tidak ada data servis AC pada bulan tersebut.');
+        dataBulanIni.sort((a, b) => new Date(a.tanggal) - new Date(b.tanggal));
+
+        const [tahun, bulan] = filterBulan.split('-');
+        const namaBulan = new Date(tahun, bulan - 1).toLocaleString('id-ID', { month: 'long', year: 'numeric' });
+        
+        document.getElementById('printSubtitle').innerText = `RS HERMINA SOLO | Periode Bulan: ${namaBulan}`;
+
+        let komponenTuntasBulanIni = 0;
+        dataBulanIni.forEach(item => {
+            let listU = item.unitAc ? item.unitAc.split(', ') : [];
+            let jmlUnit = listU.length || 1; 
+            if(item.itemIndoor && item.itemIndoor !== "Tidak ada") komponenTuntasBulanIni += (1 * jmlUnit);
+            if(item.itemOutdoor && item.itemOutdoor !== "Tidak ada") komponenTuntasBulanIni += (1 * jmlUnit);
+        });
+        let persentase = Math.round((komponenTuntasBulanIni / totalSemuaKomponen) * 100);
+        if(persentase > 100) persentase = 100;
+
+        let summaryContainer = document.getElementById('printSummaryContainer');
+        summaryContainer.innerHTML = `
+            <div class="pdf-summary-box">
+                🎯 PENCAPAIAN TARGET BULANAN KESELURUHAN: ${komponenTuntasBulanIni} dari ${totalSemuaKomponen} Pengerjaan (${persentase}%)
+            </div>
+        `;
+
+        let statusMapRekap = {};
+        let historyByLantai = {};
+        
+        for (let lantai in masterAcGedungBaru) {
+            historyByLantai[lantai] = {};
+            masterAcGedungBaru[lantai].forEach(unitName => {
+                historyByLantai[lantai][unitName] = { unitName: unitName, inDone: false, outDone: false, details: [], fotos: [] };
+            });
+        }
+
+        dataBulanIni.forEach(item => {
+            if (item.unitAc) {
+                let listU = item.unitAc.split(', ');
+                listU.forEach(u => {
+                    if (!statusMapRekap[u]) statusMapRekap[u] = { indoor: false, outdoor: false };
+                    if (item.itemIndoor && item.itemIndoor !== "Tidak ada") statusMapRekap[u].indoor = true;
+                    if (item.itemOutdoor && item.itemOutdoor !== "Tidak ada") statusMapRekap[u].outdoor = true;
+                });
+            }
+
+            let units = item.unitAc ? item.unitAc.split(', ') : [];
+            let tglWaktuStr = `${formatTglSimpel(item.tanggal)} ${formatJamSimpel(item.jam)}`;
+
+            units.forEach(u => {
+                let foundLantai = "Lantai 1";
+                for (let lnt in masterAcGedungBaru) {
+                    if (u.startsWith(lnt + " -")) {
+                        foundLantai = lnt;
+                        break;
+                    }
+                }
+                
+                let cleanUnitName = u.replace(foundLantai + " - ", "").trim();
+
+                if (historyByLantai[foundLantai] && historyByLantai[foundLantai][cleanUnitName]) {
+                    let target = historyByLantai[foundLantai][cleanUnitName];
+                    if (item.itemIndoor && item.itemIndoor !== "Tidak ada") target.inDone = true;
+                    if (item.itemOutdoor && item.itemOutdoor !== "Tidak ada") target.outDone = true;
+                    
+                    if(item.itemIndoor || item.itemOutdoor || item.keterangan) {
+                        target.details.push(`[${tglWaktuStr}] In: ${item.itemIndoor}, Out: ${item.itemOutdoor} (${item.keterangan || 'Normal'})`);
+                    }
+                    if (item.foto && item.foto.length > 20) target.fotos.push(item.foto);
+                }
+            });
+        });
+
+        const printAreaContainer = document.getElementById('printContentArea');
+        printAreaContainer.innerHTML = '';
+
+        for (let lantai in masterAcGedungBaru) {
+            let rekapTableHtml = `
+                <div style="width: 48%; float: left; margin-right: 2%; margin-bottom: 15px; page-break-inside: avoid;"><div style="font-weight: bold; font-size: 8.5px; margin-top: 4px; color: var(--primary);">🏢 REKAP STATUS ${lantai.toUpperCase()}:</div>
+                <table class="pdf-rekap-table" style="width: 100%;">
+                    <thead>
+                        <tr>
+                            <th style="width: 60%;">Unit AC</th>
+                            <th style="width: 20%;">Indoor</th>
+                            <th style="width: 20%;">Outdoor</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+            masterAcGedungBaru[lantai].forEach(unit => {
+                let key = `${lantai} - ${unit}`;
+                let stat = statusMapRekap[key] || { indoor: false, outdoor: false };
+                let iconIn = stat.indoor ? '<span style="color: var(--success); font-weight: bold;">✔️ Tuntas</span>' : '<span style="color: var(--danger);">❌ Belum</span>';
+                let iconOut = stat.outdoor ? '<span style="color: var(--success); font-weight: bold;">✔️ Tuntas</span>' : '<span style="color: var(--danger);">❌ Belum</span>';
+                
+                rekapTableHtml += `
+                    <tr>
+                        <td style="text-align: left; padding-left: 4px; font-weight: 500;">${unit}</td>
+                        <td>${iconIn}</td>
+                        <td>${iconOut}</td>
+                    </tr>
+                `;
+            });
+            rekapTableHtml += `</tbody></table>`;
+            printAreaContainer.innerHTML += rekapTableHtml;
+        }
+
+        printAreaContainer.innerHTML += '<div style="clear: both; page-break-before: always;"></div><div style="font-weight: bold; font-size: 9px; margin-top: 6px; margin-bottom: 2px; color: var(--primary); border-bottom: 1.5px solid var(--primary); padding-bottom: 2px;">🔧 DETAIL KARTU UNIT & DOKUMENTASI BERDASARKAN LANTAI:</div>';
+        
+        let adaDataCetak = false;
+        for (let lantai in historyByLantai) {
+            let unitsArr = Object.values(historyByLantai[lantai]).filter(d => d.details.length > 0 || d.inDone || d.outDone);
+            if (unitsArr.length === 0) continue;
+            adaDataCetak = true;
+
+            let lantaiDiv = document.createElement('div');
+            lantaiDiv.innerHTML = `<div class="pdf-lantai-title">🏢 ${lantai.toUpperCase()} (${unitsArr.length} Unit Tercatat)</div>`;
+            
+            let gridContainer = document.createElement('div');
+            gridContainer.className = 'pdf-grid-container';
+
+            unitsArr.forEach(data => {
+                let inStr = data.inDone ? '<span style="color: var(--success); font-weight: bold;">✔ Tuntas</span>' : '<span style="color: var(--danger);">❌ Belum</span>';
+                let outStr = data.outDone ? '<span style="color: var(--success); font-weight: bold;">✔ Tuntas</span>' : '<span style="color: var(--danger);">❌ Belum</span>';
+                let detStr = data.details.length > 0 ? data.details.join('<br>') : 'Normal';
+                
+                let fotoImgs = '';
+                if (data.fotos.length > 0) {
+                    fotoImgs = '<div class="pdf-foto-container">';
+                    data.fotos.forEach(f => {
+                        fotoImgs += `<img src="${f}" alt="Foto">`;
+                    });
+                    fotoImgs += '</div>';
+                }
+
+                let box = document.createElement('div');
+                box.className = 'pdf-grid-box';
+                box.innerHTML = `
+                    <div class="pdf-grid-header">🔧 ${data.unitName}</div>
+                    <div><b>Indoor:</b> ${inStr}</div>
+                    <div><b>Outdoor:</b> ${outStr}</div>
+                    <div><b>Riwayat & Kendala:</b><br><span style="color:#333;">${detStr}</span></div>
+                    ${fotoImgs}
+                `;
+                gridContainer.appendChild(box);
+            });
+
+            lantaiDiv.appendChild(gridContainer);
+            printAreaContainer.appendChild(lantaiDiv);
+        }
+
+        if (!adaDataCetak) {
+            alert('Tidak ada data servis AC pada bulan tersebut.');
+            return;
+        }
+
+        window.print();
+    }
+
+    window.onload = loadDataFromServer;
+</script>
+</body>
+</html>
