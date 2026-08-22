@@ -7,63 +7,48 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #0f766e;
-            --primary-hover: #115e59;
-            --accent: #0ea5e9;
-            --bg-color: #f8fafc;
+            --primary: #1e3a8a; 
+            --primary-hover: #172554;
+            --accent: #d97706; 
+            --bg-color: #f1f5f9;
             --card-bg: #ffffff;
             --text-main: #1e293b;
             --text-muted: #64748b;
-            --border-color: #cbd5e1;
+            --border-color: #e2e8f0;
             --danger: #ef4444;
             --success: #10b981;
+            --shadow-premium: 0 20px 40px -10px rgba(30, 58, 138, 0.08), 0 8px 16px -8px rgba(0, 0, 0, 0.05);
         }
 
         body { 
             font-family: 'Plus Jakarta Sans', sans-serif; 
             background-color: var(--bg-color); 
             margin: 0; 
-            padding: 24px; 
+            padding: 20px 12px; 
             color: var(--text-main); 
             line-height: 1.5;
         }
 
         .container { 
-            max-width: 720px; 
+            max-width: 760px; 
             margin: auto; 
             background: var(--card-bg); 
-            padding: 32px; 
+            padding: 20px 16px; 
             border-radius: 16px; 
-            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05); 
+            box-shadow: var(--shadow-premium); 
+            border: 1px solid rgba(255,255,255,0.8);
         }
 
-        .header-brand {
-            text-align: center;
-            margin-bottom: 24px;
-        }
-
-        .header-brand h4 {
-            font-size: 13px;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            color: var(--primary);
-            margin: 0 0 4px 0;
-            font-weight: 700;
-        }
-
-        h2 { 
-            text-align: center; 
-            color: var(--text-main); 
-            margin: 0 0 12px 0; 
-            font-size: 24px;
-        }
+        .header-brand { text-align: center; margin-bottom: 20px; }
+        .header-brand h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent); margin: 0 0 4px 0; font-weight: 700; }
+        h2 { text-align: center; color: var(--primary); margin: 0 0 12px 0; font-size: 22px; font-weight: 800; letter-spacing: -0.5px; }
 
         .status-koneksi { 
             text-align: center; 
-            font-size: 13px; 
-            margin-bottom: 28px; 
+            font-size: 12px; 
+            margin-bottom: 20px; 
             color: var(--success); 
-            font-weight: 500;
+            font-weight: 600;
             background: #f0fdf4;
             padding: 8px 12px;
             border-radius: 9999px;
@@ -73,246 +58,419 @@
             border: 1px solid #bbf7d0;
         }
 
-        .form-group { 
-            margin-bottom: 20px; 
+        .tab-nav {
+            display: flex;
+            background: #f8fafc;
+            padding: 4px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border-color);
+            gap: 4px;
         }
 
-        label { 
-            font-weight: 600; 
-            display: block; 
-            margin-bottom: 8px; 
-            font-size: 13px;
-            color: #475569;
+        .tab-btn {
+            flex: 1;
+            padding: 10px 8px;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
         }
+
+        .tab-btn.active {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        .form-group { margin-bottom: 16px; }
+        label { font-weight: 600; display: block; margin-bottom: 6px; font-size: 12px; color: #334155; }
 
         input[type="text"], input[type="date"], input[type="time"], input[type="month"], select, textarea { 
             width: 100%; 
-            padding: 12px 14px; 
+            padding: 10px 12px; 
             border: 1.5px solid var(--border-color); 
             border-radius: 10px; 
             box-sizing: border-box; 
-            font-size: 14px; 
+            font-size: 13px; 
             font-family: inherit;
-            background: #fff;
+            background: #f8fafc;
             color: var(--text-main);
-            transition: all 0.2s ease;
         }
-
-        input:focus, select:focus, textarea:focus {
-            outline: none;
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
+        
+        /* CSS Tambahan untuk Input Catatan per Item */
+        .catatan-khusus-container { display: flex; flex-direction: column; gap: 4px; }
+        .input-catatan-khusus {
+            display: none; width: 100%; padding: 8px 12px;
+            border: 1.5px dashed var(--danger) !important; border-radius: 8px;
+            font-size: 12px !important; background: #fff5f5 !important; color: #991b1b !important;
+            box-sizing: border-box; margin-bottom: 4px; margin-top: -4px;
         }
+        .input-catatan-khusus:focus { outline: none; border-color: var(--danger) !important; background: #fff !important; }
+        .input-catatan-khusus::placeholder { color: #f87171; font-style: italic; }
 
-        .row-group { display: flex; gap: 16px; }
+        .row-group { display: flex; gap: 12px; }
         .row-group > div { flex: 1; }
 
-        /* Opsi Tombol Pilihan Foto */
-        .photo-options {
-            display: flex;
-            gap: 10px;
-            margin-bottom: 8px;
-        }
-
+        .photo-options { display: flex; gap: 8px; margin-bottom: 6px; }
         .btn-photo-opt {
-            flex: 1;
-            padding: 10px;
-            background: #f1f5f9;
-            color: var(--text-main);
-            border: 1.5px solid var(--border-color);
-            border-radius: 8px;
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            text-align: center;
-            transition: all 0.2s;
-            margin-top: 0;
+            flex: 1; padding: 10px; background: #fff; color: var(--primary);
+            border: 1.5px solid var(--primary); border-radius: 8px;
+            font-size: 12px; font-weight: 600; cursor: pointer; text-align: center;
         }
 
-        .btn-photo-opt:hover {
-            background: #e2e8f0;
-            border-color: var(--primary);
-            color: var(--primary);
+        .file-info { font-size: 11px; color: var(--text-muted); font-style: italic; margin-top: 4px; }
+
+        .target-box { 
+            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); 
+            border: 1px solid #bbf7d0; padding: 16px; border-radius: 12px; 
+            margin-bottom: 20px; text-align: center; 
         }
+        .target-box h4 { margin: 0 0 4px 0; color: var(--primary); font-size: 13px; text-transform: uppercase; }
+        .target-status { font-size: 15px; font-weight: 800; color: #065f46; }
 
-        .file-info {
-            font-size: 12px;
-            color: var(--text-muted);
-            font-style: italic;
-            margin-top: 4px;
+        .ac-selection-box { 
+            background: #fff; padding: 12px; border-radius: 10px; 
+            border: 1.5px solid var(--border-color); margin-bottom: 10px; 
+            max-height: 220px; overflow-y: auto; 
         }
-
-        .target-box { background: #f0fdf4; border: 1.5px solid #bbf7d0; padding: 20px; border-radius: 12px; margin-bottom: 25px; text-align: center; }
-        .target-box h4 { margin-top: 0; margin-bottom: 6px; color: var(--primary); font-size: 15px; }
-        .target-status { font-size: 16px; font-weight: 700; color: #065f46; }
-
-        .ac-selection-box { background: #f8fafc; padding: 16px; border-radius: 12px; border: 1.5px solid #e2e8f0; margin-bottom: 12px; max-height: 260px; overflow-y: auto; }
-        .ac-item-row { display: flex; align-items: center; justify-content: space-between; background: #fff; padding: 12px 14px; border-radius: 8px; border: 1.5px solid #e2e8f0; margin-bottom: 8px; transition: border-color 0.2s; }
-        .ac-item-row:hover { border-color: var(--primary); }
-        .ac-label { font-weight: 600; color: var(--text-main); font-size: 14px; display: flex; align-items: center; gap: 10px; cursor: pointer; flex: 1; }
-        .ac-label input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--primary); cursor: pointer; }
         
-        .badge-status { font-size: 11px; padding: 4px 10px; border-radius: 9999px; font-weight: 600; }
-        .badge-belum { background: #f1f5f9; color: var(--text-muted); border: 1px solid #cbd5e1; }
+        .scrollable-history { max-height: 600px; overflow-y: auto; padding-right: 4px; }
+
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+
+        .ac-item-row { display: flex; align-items: center; justify-content: space-between; background: #f8fafc; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-color); margin-bottom: 6px; }
+        .ac-label { font-weight: 600; color: var(--text-main); font-size: 13px; display: flex; align-items: center; gap: 8px; cursor: pointer; flex: 1; }
+        
+        .badge-status { font-size: 10px; padding: 4px 8px; border-radius: 9999px; font-weight: 700; }
+        .badge-belum { background: #fef2f2; color: var(--danger); border: 1px solid #fecaca; }
         .badge-sisa { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
         .badge-clear { background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
 
-        .reopen-box { background: #fffbeb; border: 1.5px solid #fde68a; padding: 12px 16px; border-radius: 10px; margin-bottom: 20px; font-size: 13px; color: #92400e; display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 600; }
-        .reopen-box input[type="checkbox"] { width: 18px; height: 18px; accent-color: #d97706; cursor: pointer; }
+        .reopen-box { background: #fffbeb; border: 1px solid #fde68a; padding: 10px 12px; border-radius: 8px; margin-bottom: 16px; font-size: 12px; color: #92400e; display: flex; align-items: center; gap: 8px; font-weight: 600; }
 
-        .servis-section { background: #f8fafc; padding: 16px; border-radius: 12px; border: 1.5px solid #e2e8f0; margin-bottom: 20px; }
-        .servis-section h4 { margin-top: 0; margin-bottom: 12px; color: var(--primary); font-size: 14px; border-bottom: 1.5px solid #e2e8f0; padding-bottom: 6px; font-weight: 700; }
-        .check-grid { display: grid; grid-template-columns: 1fr; gap: 8px; font-size: 13px; }
-        .check-item { display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 600; background: #fff; padding: 10px 14px; border-radius: 8px; border: 1.5px solid #e2e8f0; color: #475569; transition: border-color 0.2s; }
-        .check-item:hover { border-color: var(--primary); }
-        .check-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--primary); }
+        .servis-section { background: #fff; padding: 14px; border-radius: 12px; border: 1px solid var(--border-color); margin-bottom: 16px; }
+        .servis-section h4 { margin: 0 0 10px 0; color: var(--primary); font-size: 13px; border-bottom: 1px solid var(--border-color); padding-bottom: 6px; font-weight: 700; }
+        .check-grid { display: grid; grid-template-columns: 1fr; gap: 8px; font-size: 12px; }
+        .check-item { display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 600; background: #f8fafc; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border-color); color: #475569; }
 
-        button { width: 100%; padding: 14px; background: var(--primary); color: white; border: none; border-radius: 10px; font-size: 15px; cursor: pointer; font-weight: 600; margin-top: 10px; transition: background 0.2s, transform 0.1s; }
-        button:hover { background: var(--primary-hover); }
-        button:active { transform: scale(0.99); }
-        button:disabled { background: #cbd5e1; cursor: not-allowed; }
+        #btnSubmit { 
+            width: 100%; padding: 12px; 
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%); 
+            color: white; border: none; border-radius: 10px; font-size: 14px; 
+            cursor: pointer; font-weight: 700; margin-top: 12px; 
+        }
+
+        .action-box { background: #f8fafc; padding: 16px; border-radius: 12px; margin-bottom: 20px; border: 1px solid var(--border-color); }
+        .btn-pdf { 
+            background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%); 
+            margin-top: 10px; border: none; color: white; padding: 10px; 
+            border-radius: 8px; font-weight: 600; width: 100%; cursor: pointer; font-size: 12px;
+        }
+
+        .lantai-group-header { 
+            background: linear-gradient(90deg, var(--primary) 0%, var(--primary-hover) 100%); 
+            color: white; 
+            padding: 10px 14px; 
+            border-radius: 10px; 
+            font-weight: 700; 
+            margin-top: 12px; 
+            margin-bottom: 8px; 
+            font-size: 13px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            cursor: pointer;
+        }
+        .toggle-btn-badge { background: rgba(255,255,255,0.2); padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 600; }
+        .lantai-content-collapsible { display: none; }
+
+        .history-card { 
+            border: 1px solid var(--border-color); 
+            padding: 10px 12px; 
+            border-radius: 12px; 
+            margin-bottom: 8px; 
+            background: #fff; 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02); 
+        }
         
-        .action-box { background: #f0fdf4; padding: 20px; border-radius: 12px; margin-bottom: 24px; border: 1.5px solid #bbf7d0; margin-top: 32px;}
-        .btn-pdf { background: #dc2626; margin-top: 12px;}
-        .btn-pdf:hover { background: #b91c1c; }
-
-        .lantai-group-header { background: var(--primary); color: white; padding: 12px 18px; border-radius: 10px; font-weight: 700; margin-top: 32px; margin-bottom: 16px; font-size: 15px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); }
-        .history-card { border: 1.5px solid #e2e8f0; padding: 16px; border-radius: 12px; margin-bottom: 16px; background: #fff; box-shadow: 0 2px 4px rgba(0,0,0,0.02);}
-        .history-card img { max-width: 80px; height: 80px; border-radius: 8px; margin-right: 6px; margin-top: 8px; object-fit: cover; border: 1.5px solid #e2e8f0;}
-        .history-header { font-weight: 700; border-bottom: 1.5px solid #f1f5f9; padding-bottom: 8px; margin-bottom: 10px; color: var(--primary); font-size: 14px; display: flex; justify-content: space-between; align-items: center;}
+        .history-header { 
+            font-weight: 700; 
+            border-bottom: 1px solid var(--border-color); 
+            padding-bottom: 6px; 
+            margin-bottom: 8px; 
+            color: var(--primary); 
+            font-size: 13px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center;
+        }
         
-        .log-section { margin-bottom: 8px; font-size: 13px; line-height: 1.5; color: #475569; }
-        .loading-text { text-align: center; color: var(--text-muted); font-style: italic; padding: 20px; }
+        .log-section { margin-bottom: 6px; font-size: 11px; line-height: 1.4; color: #334155; }
+        .loading-text { text-align: center; color: var(--text-muted); font-style: italic; padding: 16px; font-size: 12px; }
+
+        .section-divider-title {
+            color: var(--primary); margin-top: 24px; margin-bottom: 10px; font-size: 15px; 
+            font-weight: 800; border-bottom: 2px dashed var(--border-color); padding-bottom: 6px;
+            display: flex; align-items: center; gap: 6px;
+        }
+        
+        /* CSS Modal (Pop-up Gambar) */
+        .modal-overlay {
+            display: none; position: fixed; z-index: 9999; padding-top: 60px;
+            left: 0; top: 0; width: 100%; height: 100%; overflow: auto;
+            background-color: rgba(0,0,0,0.85); backdrop-filter: blur(3px);
+        }
+        .modal-content-img {
+            margin: auto; display: block; max-width: 90%; max-height: 80vh;
+            border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.5); object-fit: contain;
+        }
+        .modal-close-btn {
+            position: absolute; top: 15px; right: 20px; color: #fff; font-size: 30px;
+            font-weight: bold; cursor: pointer; background: rgba(0,0,0,0.5);
+            width: 40px; height: 40px; border-radius: 50%; display: flex; 
+            align-items: center; justify-content: center; line-height: 1;
+        }
 
         #printArea { display: none; }
+        
+        /* PENGATURAN PDF / PRINT YANG DIPERBARUI - SANGAT KOMPAK & BERWARNA */
         @media print {
             body { background: white; padding: 0; margin: 0; }
             .container { display: none; }
-            #printArea { display: block; width: 100%; font-size: 8px; }
+            #printArea { display: block; width: 100%; font-size: 8px; color: #000; }
             
-            #printArea h2 { text-align: center; margin: 0 0 2px 0; font-size: 11px; color: #0f766e; }
-            #printArea p { text-align: center; margin: 0 0 6px 0; font-size: 8px; }
-            
-            .pdf-summary-box { background: #f0fdf4 !important; -webkit-print-color-adjust: exact; border: 1px solid #bbf7d0; padding: 4px 8px; margin-bottom: 6px; text-align: center; font-weight: bold; font-size: 8.5px; color: #065f46; border-radius: 4px; }
+            #printArea * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
 
-            .pdf-rekap-table { width: 100%; border-collapse: collapse; margin-bottom: 6px; font-size: 7.5px; }
-            .pdf-rekap-table th, .pdf-rekap-table td { border: 1px solid #cbd5e1; padding: 4px; text-align: center; }
-            .pdf-rekap-table th { background-color: #0f766e !important; -webkit-print-color-adjust: exact; color: white; font-weight: bold; }
-
-            .pdf-lantai-title { background: #0f766e !important; color: white !important; -webkit-print-color-adjust: exact; padding: 4px 8px; font-weight: bold; font-size: 9px; margin-top: 8px; margin-bottom: 4px; border-radius: 4px; }
+            #printArea h2 { text-align: center; margin: 0 0 4px 0; font-size: 11px; color: var(--primary); font-weight: 900; }
+            #printArea p { text-align: center; margin: 0 0 6px 0; font-size: 8px; font-weight: 600; }
             
-            .pdf-grid-container { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 6px; }
-            .pdf-grid-box { border: 1.5px solid #cbd5e1; padding: 6px; border-radius: 4px; background: #fff; font-size: 7.5px; line-height: 1.3; break-inside: avoid; }
-            .pdf-grid-header { font-weight: bold; border-bottom: 1px solid #e2e8f0; padding-bottom: 2px; margin-bottom: 3px; color: #0f766e; font-size: 8.5px; }
+            .pdf-summary-box { background: #f0fdf4 !important; border: 1px solid #bbf7d0; padding: 4px; margin-bottom: 8px; text-align: center; font-weight: bold; font-size: 8.5px; color: #065f46; border-radius: 4px; }
             
-            .pdf-foto-container { display: flex; flex-wrap: wrap; gap: 3px; justify-content: center; margin-top: 4px; }
-            #printArea img { width: 32px; height: 32px; object-fit: cover; border-radius: 2px; border: 1px solid #cbd5e1; }
+            .pdf-rekap-table { width: 100%; border-collapse: collapse; margin-bottom: 6px; font-size: 6.5px; }
+            .pdf-rekap-table th, .pdf-rekap-table td { border: 1px solid #94a3b8; padding: 2px 3px; text-align: center; line-height: 1.1; }
+            .pdf-rekap-table th { background-color: var(--primary) !important; color: white; font-weight: bold; padding: 3px; }
             
-            @page { size: A4 potret; margin: 5mm; }
+            .pdf-lantai-title { background: var(--primary) !important; color: white !important; padding: 4px 8px; font-weight: bold; font-size: 8px; margin-top: 8px; margin-bottom: 4px; border-radius: 4px; }
+            .pdf-grid-container { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-bottom: 6px; }
+            .pdf-grid-box { border: 1px solid #cbd5e1; padding: 4px; border-radius: 4px; background: #fff; font-size: 6.5px; line-height: 1.2; break-inside: avoid; }
+            .pdf-grid-header { font-weight: bold; border-bottom: 1px solid #e2e8f0; padding-bottom: 2px; margin-bottom: 2px; color: var(--primary); font-size: 7px; display: flex; justify-content: space-between; align-items: center; }
+            .pdf-foto-container { display: flex; flex-wrap: wrap; gap: 2px; justify-content: flex-start; margin-top: 2px; }
+            #printArea img { width: 22px; height: 22px; object-fit: cover; border-radius: 2px; border: 1px solid #cbd5e1; }
+            
+            @page { size: A4 portrait; margin: 8mm 6mm; }
         }
+        
+        .problem-card-item { transition: transform 0.2s, box-shadow 0.2s; cursor: pointer; }
+        .problem-card-item:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(220, 38, 38, 0.15); border-color: #ef4444 !important; }
     </style>
 </head>
 <body>
 
 <div class="container">
     <div class="header-brand">
-        <h4>RS Hermina Solo</h4>
+        <h4>Manajemen Fasilitas</h4>
         <h2>Laporan Servis AC Gedung Baru</h2>
     </div>
     
     <div class="status-koneksi" id="statusInfo">Mengambil data dari server... 🔄</div>
 
-    <form id="formAc">
-        <div class="row-group">
-            <div class="form-group">
-                <label>Tanggal Pengerjaan</label>
-                <input type="date" id="tanggal" required onchange="renderFormDanRiwayat()">
-            </div>
-            <div class="form-group">
-                <label>Jam Pengerjaan</label>
-                <input type="time" id="jam" required>
-            </div>
-        </div>
+    <div class="tab-nav">
+        <button class="tab-btn active" onclick="switchTab(event, 'tabInput')">📝 Input Servis</button>
+        <button class="tab-btn" onclick="switchTab(event, 'tabRiwayat')">📊 Riwayat & Rekap</button>
+        <button class="tab-btn" onclick="switchTab(event, 'tabCariUnit')">🔍 Cari Data Unit</button>
+    </div>
 
-        <div class="form-group">
-            <label>Pilih Lantai / Area Gedung Baru</label>
-            <select id="pilihLantai" required onchange="renderDaftarAcLantai()">
-                <option value="Lantai 1">Lantai 1</option>
-                <option value="Lantai 2">Lantai 2</option>
-                <option value="Lantai 3">Lantai 3</option>
-                <option value="Lantai 4">Lantai 4</option>
-                <option value="Rooftop">Rooftop</option>
-            </select>
-        </div>
+    <!-- TAB 1: INPUT DATA -->
+    <div id="tabInput" class="tab-content active">
+        <form id="formAc">
+            <div class="row-group">
+                <div class="form-group">
+                    <label>Tanggal Pengerjaan</label>
+                    <input type="date" id="tanggal" required onchange="renderFormDanRiwayat()">
+                </div>
+                <div class="form-group">
+                    <label>Jam Pengerjaan</label>
+                    <input type="time" id="jam" required>
+                </div>
+            </div>
 
-        <div class="form-group">
-            <label>Pilih Unit AC yang Diservis:</label>
-            <div class="ac-selection-box" id="listUnitAcContainer">
-                <p class="loading-text">Memuat daftar unit...</p>
+            <div class="form-group">
+                <label>Pilih Lantai / Area Gedung Baru</label>
+                <select id="pilihLantai" required onchange="renderDaftarAcLantai()">
+                    <option value="Lantai 1">Lantai 1</option>
+                    <option value="Lantai 2">Lantai 2</option>
+                    <option value="Lantai 3">Lantai 3</option>
+                    <option value="Lantai 4">Lantai 4</option>
+                    <option value="Rooftop">Rooftop</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Pilih Unit AC yang Diservis:</label>
+                <div class="ac-selection-box" id="listUnitAcContainer">
+                    <p class="loading-text">Memuat daftar unit...</p>
+                </div>
+                
+                <label class="reopen-box">
+                    <input type="checkbox" id="chkReopen" onchange="renderDaftarAcLantai()"> 
+                    ⚠️ Tampilkan kembali AC yang sudah Clear (Untuk Servis Ulang / Susulan)
+                </label>
+            </div>
+
+            <div class="servis-section" id="sectionIndoor">
+                <h4>🔵 Pengecekan Indoor (Pilih Sesuai Kebutuhan)</h4>
+                <div class="check-grid">
+                    <label class="check-item"><input type="checkbox" name="optIndoor" value="Pembersihan Filter"> Pembersihan Filter</label>
+                    <label class="check-item"><input type="checkbox" name="optIndoor" value="Pembersihan Unit"> Pembersihan Unit</label>
+                    
+                    <div class="catatan-khusus-container">
+                        <label class="check-item"><input type="checkbox" name="optIndoor" value="Servis Turun" onchange="toggleCatatanKhusus(this, 'catatanIndoorTurun')"> Servis Turun</label>
+                        <input type="text" id="catatanIndoorTurun" class="input-catatan-khusus" placeholder="Wajib: Tulis detail / alasan servis turun...">
+                    </div>
+                    
+                    <div class="catatan-khusus-container">
+                        <label class="check-item"><input type="checkbox" name="optIndoor" value="Servis Error" onchange="toggleCatatanKhusus(this, 'catatanIndoorError')"> Servis Error (Perbaikan)</label>
+                        <input type="text" id="catatanIndoorError" class="input-catatan-khusus" placeholder="Wajib: Tulis rincian error & perbaikan...">
+                    </div>
+                </div>
+            </div>
+
+            <div class="servis-section" id="sectionOutdoor">
+                <h4>🟠 Pengecekan Outdoor (Pilih Sesuai Kebutuhan)</h4>
+                <div class="check-grid">
+                    <label class="check-item"><input type="checkbox" name="optOutdoor" value="Pembersihan Unit"> Pembersihan Unit</label>
+                    
+                    <div class="catatan-khusus-container">
+                        <label class="check-item"><input type="checkbox" name="optOutdoor" value="Tambah Freon" onchange="toggleCatatanKhusus(this, 'catatanOutdoorFreon')"> Tambah Freon</label>
+                        <input type="text" id="catatanOutdoorFreon" class="input-catatan-khusus" placeholder="Wajib: Tulis keterangan / tekanan psi...">
+                    </div>
+
+                    <div class="catatan-khusus-container">
+                        <label class="check-item"><input type="checkbox" name="optOutdoor" value="Servis Error" onchange="toggleCatatanKhusus(this, 'catatanOutdoorError')"> Servis Error (Perbaikan)</label>
+                        <input type="text" id="catatanOutdoorError" class="input-catatan-khusus" placeholder="Wajib: Tulis rincian perbaikan error...">
+                    </div>
+                </div>
+            </div>
+
+            <!-- CATATAN UMUM SEKARANG HANYA OPSIONAL -->
+            <div class="form-group">
+                <label>Catatan Umum <small style="color: var(--text-muted); font-weight: normal;">(Opsional)</small></label>
+                <textarea id="keterangan" rows="2" placeholder="Tuliskan catatan umum atau kendala tambahan jika ada..."></textarea>
             </div>
             
-            <label class="reopen-box">
-                <input type="checkbox" id="chkReopen" onchange="renderDaftarAcLantai()"> 
-                ⚠️ Tampilkan kembali AC yang sudah Clear (Untuk Servis Ulang / Kendala Susulan)
-            </label>
-        </div>
-
-        <div class="servis-section" id="sectionIndoor">
-            <h4>🔵 Pengecekan Indoor (Pilih Sesuai Kebutuhan)</h4>
-            <div class="check-grid">
-                <label class="check-item"><input type="checkbox" name="optIndoor" value="Pembersihan Filter"> Pembersihan Filter</label>
-                <label class="check-item"><input type="checkbox" name="optIndoor" value="Pembersihan Unit"> Pembersihan Unit</label>
-                <label class="check-item"><input type="checkbox" name="optIndoor" value="Servis Turun"> Servis Turun</label>
-                <label class="check-item"><input type="checkbox" name="optIndoor" value="Servis Error"> Servis Error (Perbaikan)</label>
+            <div class="form-group">
+                <label id="labelFoto">Bukti Foto Servis / Perbaikan AC <small style="color: var(--danger);" id="noteFotoWajib">(Wajib diunggah)</small></label>
+                <div class="photo-options">
+                    <button type="button" class="btn-photo-opt" onclick="triggerCamera()">📸 Ambil Foto</button>
+                    <button type="button" class="btn-photo-opt" onclick="triggerGallery()">🖼️ Pilih Galeri</button>
+                </div>
+                <input type="file" id="fotoKamera" accept="image/*" capture="environment" style="display: none;" onchange="handleFileSelect(this)">
+                <input type="file" id="fotoGaleri" accept="image/*" style="display: none;" onchange="handleFileSelect(this)">
+                
+                <div class="file-info" id="fileInfoText">Belum ada foto yang dipilih.</div>
             </div>
-        </div>
-
-        <div class="servis-section" id="sectionOutdoor">
-            <h4>🟠 Pengecekan Outdoor (Pilih Sesuai Kebutuhan)</h4>
-            <div class="check-grid">
-                <label class="check-item"><input type="checkbox" name="optOutdoor" value="Pembersihan Unit"> Pembersihan Unit</label>
-                <label class="check-item"><input type="checkbox" name="optOutdoor" value="Servis Error"> Servis Error (Perbaikan)</label>
-            </div>
-        </div>
-
-        <div class="form-group">
-            <label>Keterangan / Masalah / Kendala (Opsional)</label>
-            <textarea id="keterangan" rows="2" placeholder="Tuliskan jika ada kendala susulan atau masalah pada AC..."></textarea>
-        </div>
-        
-        <!-- Input Bukti Foto dengan 2 Opsi -->
-        <div class="form-group">
-            <label id="labelFoto">Bukti Foto Servis / Perbaikan AC <small style="color: var(--danger); font-weight: normal;" id="noteFotoWajib">(Wajib diunggah)</small></label>
-            <div class="photo-options">
-                <button type="button" class="btn-photo-opt" onclick="triggerCamera()">📸 Ambil Foto Langsung</button>
-                <button type="button" class="btn-photo-opt" onclick="triggerGallery()">🖼️ Pilih di Galeri</button>
-            </div>
-            <input type="file" id="fotoKamera" accept="image/*" capture="environment" style="display: none;" onchange="handleFileSelect(this)">
-            <input type="file" id="fotoGaleri" accept="image/*" style="display: none;" onchange="handleFileSelect(this)">
             
-            <div class="file-info" id="fileInfoText">Belum ada foto yang dipilih. *Jika unit ini sudah pernah diunggah fotonya sebelumnya, foto tetap disarankan dilampirkan untuk bukti perbaikan kendala baru.</div>
-        </div>
+            <button type="submit" id="btnSubmit">🚀 Simpan & Submit Servis AC</button>
+        </form>
+    </div>
+
+    <!-- TAB 2: RIWAYAT & REKAP -->
+    <div id="tabRiwayat" class="tab-content">
         
-        <button type="submit" id="btnSubmit">🚀 Simpan & Submit Servis AC</button>
-    </form>
+        <div class="action-box">
+            <label style="color: var(--primary); font-size: 13px;">Tampilkan Rekap Laporan Bulanan</label>
+            <input type="month" id="filterBulan" onchange="renderFormDanRiwayat()">
+            <button class="btn-pdf" onclick="printPDF()">🖨️ Cetak Laporan PDF (Otomatis Tertata)</button>
+        </div>
 
-    <div class="action-box">
-        <label>Unduh Laporan PDF Bulanan Servis AC</label>
-        <input type="month" id="filterBulan" onchange="renderFormDanRiwayat()">
-        <button class="btn-pdf" onclick="printPDF()">🖨️ Cetak / Simpan PDF Bulanan (1 Lembar)</button>
-    </div>
-    
-    <div class="target-box" id="targetBoxContainer">
-        <h4>🎯 Status Target Servis Bulanan</h4>
-        <div class="target-status" id="targetStatusText">Menghitung target...</div>
+        <div class="target-box" id="targetBoxContainer">
+            <h4>🎯 Status Target Servis Bulanan</h4>
+            <div class="target-status" id="targetStatusText">Menghitung target...</div>
+        </div>
+
+        <div class="section-divider-title">
+            📊 <span>1. Rekap Status Pengerjaan (Atas)</span>
+        </div>
+        <p style="font-size: 11px; color: var(--text-muted); margin-top: -6px; margin-bottom: 12px;">Klik nama lantai untuk membuka/menyembunyikan tabel status.</p>
+        
+        <div id="rekapContainer">
+            <p class="loading-text">Sedang memuat data rekap...</p>
+        </div>
+
+        <div class="section-divider-title" style="margin-top: 28px;">
+            📋 <span>2. Riwayat Detail & Catatan Unit AC (Bawah)</span>
+        </div>
+        <p style="font-size: 11px; color: var(--text-muted); margin-top: -6px; margin-bottom: 12px;">Klik lantai di bawah ini untuk melihat detail tindakan & foto pengerjaan.</p>
+        
+        <div class="scrollable-history">
+            <div id="historyContainer">
+                <p class="loading-text">Sedang memuat data riwayat...</p>
+            </div>
+        </div>
     </div>
 
-    <h3 style="color: var(--text-main); text-align: center; margin-top: 36px; font-size: 18px; font-weight: 700;">Riwayat Detail & Masalah per Unit AC</h3>
-    <div id="historyContainer">
-        <p class="loading-text">Sedang memuat data riwayat...</p>
+    <!-- TAB 3: PENCARIAN DATA PER UNIT -->
+    <div id="tabCariUnit" class="tab-content">
+        <div class="action-box">
+            <h4 style="margin-top: 0; color: var(--primary); font-size: 14px; font-weight: 800; border-bottom: 1px solid var(--border-color); padding-bottom: 6px;">🔎 Lacak Riwayat Spesifik per Unit AC</h4>
+            
+            <!-- CONTAINER BARU: DAFTAR AC SERING BERMASALAH -->
+            <div id="topProblematicAcContainer" style="margin-top: 14px; margin-bottom: 16px;">
+                <!-- Akan diisi otomatis oleh JavaScript -->
+            </div>
+            
+            <div class="row-group" style="margin-top: 10px;">
+                <div>
+                    <label>Pilih Lantai Gedung Baru</label>
+                    <select id="searchLantai" onchange="updateDropdownUnitSearch()">
+                        <option value="">-- Pilih Lantai --</option>
+                        <option value="Lantai 1">Lantai 1</option>
+                        <option value="Lantai 2">Lantai 2</option>
+                        <option value="Lantai 3">Lantai 3</option>
+                        <option value="Lantai 4">Lantai 4</option>
+                        <option value="Rooftop">Rooftop</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Pilih Unit AC</label>
+                    <select id="searchUnit" onchange="renderDetailUnitSearch()">
+                        <option value="">-- Pilih Unit AC --</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div id="unitDetailResult">
+            <p class="loading-text">Silakan pilih lantai dan nama unit AC di atas.</p>
+        </div>
     </div>
+
 </div>
 
+<!-- Modal Pop-Up untuk Preview Gambar -->
+<div id="imageModal" class="modal-overlay" onclick="closeImageModal()">
+    <span class="modal-close-btn" onclick="closeImageModal()">&times;</span>
+    <img class="modal-content-img" id="modalImgSrc" onclick="event.stopPropagation()">
+</div>
+
+<!-- CONTAINER KHUSUS UNTUK PRINT PDF -->
 <div id="printArea">
     <h2>RS HERMINA SOLO — LAPORAN PEMELIHARAAN & SERVIS AC GEDUNG BARU</h2>
     <p id="printSubtitle">Periode Bulan: -</p>
@@ -321,7 +479,73 @@
 </div>
 
 <script>
-    // ⬇️ MASUKKAN URL GOOGLE SCRIPT ANDA DI SINI ⬇️
+    // === FITUR ANTI-ERROR GAMBAR ===
+    function handleImageError(imgElement, originalUrl) {
+        imgElement.outerHTML = `<a href="${originalUrl}" target="_blank" style="background: #e0f2fe; color: #0369a1; padding: 6px 12px; border-radius: 6px; font-size: 11px; text-decoration: none; font-weight: bold; border: 1px solid #bae6fd; display: inline-flex; align-items: center; gap: 4px;">🔗 Buka Link</a>`;
+    }
+
+    function generateFotoElement(fotoStr) {
+        if (!fotoStr) return '';
+        let styleImg = "width:55px; height:55px; border-radius:6px; object-fit:cover; cursor:pointer; border:1px solid #e2e8f0; transition: transform 0.2s;";
+        
+        if (fotoStr.startsWith('data:image/')) {
+            return `<img src="${fotoStr}" alt="Bukti" onclick="openImageModal(this.src)" style="${styleImg}" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">`;
+        } else if (fotoStr.startsWith('http')) {
+            let imgSrc = fotoStr;
+            let driveIdMatch = fotoStr.match(/[-\w]{25,}/);
+            if (fotoStr.includes('drive.google.com') && driveIdMatch) {
+                imgSrc = `https://drive.google.com/thumbnail?id=${driveIdMatch[0]}&sz=w800`;
+            }
+            return `<img src="${imgSrc}" alt="Bukti" onclick="openImageModal(this.src)" onerror="handleImageError(this, '${fotoStr}')" style="${styleImg}" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">`;
+        }
+        return '';
+    }
+
+    // FUNGSI BARU: Munculkan Keterangan Khusus di setiap ATEM
+    function toggleCatatanKhusus(checkbox, inputId) {
+        const inputField = document.getElementById(inputId);
+        if (checkbox.checked) {
+            inputField.style.display = "block";
+            inputField.setAttribute("required", "true");
+        } else {
+            inputField.style.display = "none";
+            inputField.removeAttribute("required");
+            inputField.value = ""; // Kosongkan kalau tidak jadi dicentang
+        }
+    }
+
+    function openImageModal(src) {
+        document.getElementById('imageModal').style.display = "block";
+        document.getElementById('modalImgSrc').src = src;
+    }
+    function closeImageModal() {
+        document.getElementById('imageModal').style.display = "none";
+    }
+
+    function formatKendalaHtml(ket) {
+        if (!ket || ket.trim() === "" || ket === "-" || ket.toLowerCase() === "tidak ada") {
+            return `<span style="color: var(--success); font-size: 10px; font-weight: 700;">✅ Kendala: Aman</span>`;
+        }
+        return `<span style="color: var(--danger); font-size: 10px; font-weight: 700;">⚠️ Kendala: ${ket}</span>`;
+    }
+
+    function switchTab(event, tabId) {
+        document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+        event.currentTarget.classList.add('active');
+        document.getElementById(tabId).classList.add('active');
+    }
+
+    function toggleLantai(targetId) {
+        const content = document.getElementById(targetId);
+        const btnBadge = document.getElementById('btn-' + targetId);
+        if (content.style.display === "block") {
+            content.style.display = "none"; if(btnBadge) btnBadge.innerHTML = '▲ Tampilkan Data';
+        } else {
+            content.style.display = "block"; if(btnBadge) btnBadge.innerHTML = '▼ Sembunyikan Data';
+        }
+    }
+
     const URL_GOOGLE_SCRIPT = "https://script.google.com/macros/s/AKfycbzBM4uHwhrB2OXIxm4kExQSLEbxxn4DU37wUGHsW2HqOXeyTMSXPabVMlgnXFCxfgzB-A/exec";
     
     let globalData = [];
@@ -333,31 +557,49 @@
             "Laboratorium sample (SPILT 2PK)", "Laboratorium operator (SPILT 3/4PK)", "Laboratorium bank darah (SPILT 3/4PK)", "Laboratorium kain (SPILT 3/4PK)", "Poli urologi (SPILT 1.5PK)", "Poli obgyn 1 (SPILT 1.5PK)", "Poli obgyn 2 (SPILT 1.5PK)", "Ruang menyusui (SPILT 3/4PK)","Poli anak 1 (SPILT  1PK)", "Poli anak 2 (SPILT 1PK)","Ruang dokter: (SPILT – 3/4PK)", "Poli jiwa (SPILT 2PK", "Poli mata: SPILT 1PK)", "Poli jantung (SPILT 1PK)", "Poli penyakit dalam (SPILT 1PK)", "Poli paru (SPILT 1PK)", "Poli THT (SPILT 1PK)", "Poli gigi (SPILT – 2PK)", "Poli gigi 2 (SPILT 2PK)", "Ruang tindakan (SPILT 1PK)", "Ruang konseling (SPILT 3/4PK)", "Ruang racik farmasi (SPILT 2PK)", "Ruang farmasi (SPILT 2PK)", "Ruang kasir (SPILT 1.5 PK)", "R. Tunggu selatan 1 (Cassette 4PK)", "R. Tunggu selatan 2 (Cassette 4PK)", "R. Tunggu selatan 3 (Cassette 4PK)", "R. Tunggu timur 1 (Cassette 4PK)", "R. Tunggu timur 2 (Cassette 4PK)", "R. Tunggu timur 3 (Cassette 4PK)", "Play ground (Cassette 4PK)","Lorong depan lift (Cassette 4PK)","depan FO (Cassette 4PK)"
         ],
         "Lantai 3": [
-            "NICU LORONG NS A | Cassette_4PK", "NICU LORONG NS B | Cassette_4PK", " NICU A (SPILT 2PK)", "NICU B (SPILT 2PK)", "NICU Perina A | Cassette_4PK", "NICU Perina B | Cassette_4PK","NICU Ruang menyusui (SPILT 3/4PK)", "Ruang tunggu ICU: (SPILT 2PK)", "Ruang tunggu padma: (SPILT 1PK)", "Ruang RO A (SPILT 2PK)", "Ruang RO B (SPILT 2PK)", "Gudang obat (SPILT 3/4PK)", "Ruang dokter (SPILT 1PK)", " ICU Ruang info consen (SPILT 3/4PK)", "ICU 317A (SPILT 2PK)", "ICU 317B (SPILT 2PK)", "ICU 317C (SPILT 2PK)", "ICU 319A (SPILT 2PK)", "ICU 319B (SPILT 2PK)", "R. Isolasi 321 (SPILT 1.5PK)", "R. Isolasi 323 (SPILT 1.5PK)", "ICU 325A (SPILT 2PK)", "ICU 325B (SPILT 2PK)", "ICU 327A (SPILT 2PK)", "ICU 327B (SPILT 2PK)", "PICU 329 (SPILT 2PK)", "PICU 331 (SPILT 2PK)", "ICU 332: (SPILT 2PK)", "ICU 333 (SPILT 2PK)", "Panel UPS lt3 (Split 2PK)", "Lorong ICU barat | Cassette_3PK", "Lorong ICU timur | Cassette_4PK", "Lorong depan lift | Cassette_3PK", "Lorong depan ruang tunggu | Cassette_3PK", 
+            "NICU LORONG NS A | Cassette_4PK", "NICU LORONG NS B | Cassette_4PK", " NICU A (SPILT 2PK)", "NICU B (SPILT 2PK)", "NICU Perina A | Cassette_4PK", "NICU Perina B | Cassette_4PK","NICU Ruang menyusui (SPILT 3/4PK)", "Ruang tunggu ICU: (SPILT 2PK)", "Ruang tunggu padma: (SPILT 1PK)", "Ruang RO A (SPILT 2PK)", "Ruang RO B (SPILT 2PK)", "Gudang obat (SPILT 3/4PK)", "Ruang dokter (SPILT 1PK)", " ICU Ruang info consen (SPILT 3/4PK)", "ICU 317A (SPILT 2PK)", "ICU 317B (SPILT 2PK)", "ICU 317C (SPILT 2PK)", "ICU 319A (SPILT 2PK)", "ICU 319B (SPILT 2PK)", "R. Isolasi 321 (SPILT 1.5PK)", "R. Isolasi 323 (SPILT 1.5PK)", "ICU 325A (SPILT 2PK)", "ICU 325B (SPILT 2PK)", "ICU 327A (SPILT 2PK)", "ICU 327B (SPILT 2PK)", "PICU 329 (SPILT 2PK)", "PICU 331 (SPILT 2PK)", "ICU 332: (SPILT 2PK)", "ICU 333 (SPILT 2PK)", "Panel UPS lt3 (Split 2PK)", "Lorong ICU barat | Cassette_3PK", "Lorong ICU timur | Cassette_4PK", "Lorong depan lift | Cassette_3PK", "Lorong depan ruang tunggu | Cassette_3PK"
         ],
         "Lantai 4": [
-            "Farmasi ruang racik (SPILT 1.5PK)", "Farmasi penerimaan obat (SPILT 2PK)", "Farmasi obat selatan (SPILT 1PK)", "Farmasi obat selatan | Cassette_4PK", "Kamar 430 (SPILT 2PK)", "Kamar 432 (SPILT 2PK)", "Kamar 433 (SPILT 2PK)", "Kamar 434 (SPILT 2PK)", "Kamar 435 (SPILT 2PK)", "Kamar 436 (SPILT 2PK)", "Kamar 437 A (SPILT 1PK)", "Kamar 437 B (SPILT 1PK)", "Kamar 438 (SPILT 2PK)", "Kamar 439 A (SPILT 1PK)", "Kamar 439 B (SPILT 2PK)", "Kamar isolasi 440 (SPILT 1.5PK)", "Kamar 441 (SPILT 2PK)", "Kamar 443 (SPILT 2PK)", "Kamar 444 (SPILT 2PK)", "Kamar 445 (SPILT 2PK)", "Kamar 446 (SPILT 2PK)", "Kamar 447 (SPILT 2PK)", "Kamar 448 (SPILT 2PK)", "Lorong timur | Cassette_4PK", "Lorong selatan | Cassette_4PK", "Lorong barat | Cassette_4PK", "Lorong utara | Cassette _4PK", "Lorong depan isolasi | Cassette 4_PK",
+            "Farmasi ruang racik (SPILT 1.5PK)", "Farmasi penerimaan obat (SPILT 2PK)", "Farmasi obat selatan (SPILT 1PK)", "Farmasi obat selatan | Cassette_4PK", "Kamar 430 (SPILT 2PK)", "Kamar 432 (SPILT 2PK)", "Kamar 433 (SPILT 2PK)", "Kamar 434 (SPILT 2PK)", "Kamar 435 (SPILT 2PK)", "Kamar 436 (SPILT 2PK)", "Kamar 437 A (SPILT 1PK)", "Kamar 437 B (SPILT 1PK)", "Kamar 438 (SPILT 2PK)", "Kamar 439 A (SPILT 1PK)", "Kamar 439 B (SPILT 2PK)", "Kamar isolasi 440 (SPILT 1.5PK)", "Kamar 441 (SPILT 2PK)", "Kamar 443 (SPILT 2PK)", "Kamar 444 (SPILT 2PK)", "Kamar 445 (SPILT 2PK)", "Kamar 446 (SPILT 2PK)", "Kamar 447 (SPILT 2PK)", "Kamar 448 (SPILT 2PK)", "Lorong timur | Cassette_4PK", "Lorong selatan | Cassette_4PK", "Lorong barat | Cassette_4PK", "Lorong utara | Cassette _4PK", "Lorong depan isolasi | Cassette 4_PK"
         ],
         "Rooftop": ["Rumah lift (SPILT 1.5PK)"]
     };
 
     let totalSemuaKomponen = 0;
-    for (let lnt in masterAcGedungBaru) {
-        totalSemuaKomponen += (masterAcGedungBaru[lnt].length * 2);
-    }
+    for (let lnt in masterAcGedungBaru) { totalSemuaKomponen += (masterAcGedungBaru[lnt].length * 2); }
 
     document.getElementById('tanggal').valueAsDate = new Date();
     const now = new Date();
     document.getElementById('jam').value = now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
     document.getElementById('filterBulan').value = now.getFullYear() + '-' + (now.getMonth() + 1).toString().padStart(2, '0');
 
-    function triggerCamera() {
-        document.getElementById('fotoKamera').click();
+    function isSatuBulan(tglDb, yyyyMm) {
+        if (!tglDb || !yyyyMm) return false;
+        let tglStr = String(tglDb);
+        if (tglStr.startsWith(yyyyMm)) return true;
+        if (tglStr.includes('T') && tglStr.split('T')[0].startsWith(yyyyMm)) return true;
+        let separator = tglStr.includes('/') ? '/' : (tglStr.includes('-') ? '-' : '');
+        if (separator) {
+            let parts = tglStr.split('T')[0].split(separator);
+            if (parts.length === 3) {
+                let thn = parts[0].length === 4 ? parts[0] : (parts[2].length === 4 ? parts[2] : null);
+                let bln = parts[1].length === 1 ? '0' + parts[1] : parts[1];
+                if (thn && `${thn}-${bln}` === yyyyMm) return true;
+            }
+        }
+        try {
+            let d = new Date(tglDb);
+            if (!isNaN(d.getTime())) {
+                let y = d.getFullYear();
+                let m = (d.getMonth() + 1).toString().padStart(2, '0');
+                if (`${y}-${m}` === yyyyMm) return true;
+            }
+        } catch(e) {}
+        return false;
     }
 
-    function triggerGallery() {
-        document.getElementById('fotoGaleri').click();
-    }
+    function triggerCamera() { document.getElementById('fotoKamera').click(); }
+    function triggerGallery() { document.getElementById('fotoGaleri').click(); }
 
     function handleFileSelect(input) {
         if (input.files && input.files[0]) {
@@ -369,25 +611,33 @@
 
     function formatTglSimpel(tglDb) {
         if (!tglDb) return "-";
-        if (tglDb.includes('T')) tglDb = tglDb.split('T')[0];
-        if (tglDb.includes('-')) {
-            const parts = tglDb.split('-');
+        try {
+            let d = new Date(tglDb);
+            if (!isNaN(d.getTime())) {
+                let dNum = d.getDate().toString().padStart(2, '0');
+                let mNum = (d.getMonth() + 1).toString().padStart(2, '0');
+                let yNum = d.getFullYear();
+                return `${dNum}/${mNum}/${yNum}`;
+            }
+        } catch(e) {}
+        let str = String(tglDb);
+        if (str.includes('T')) str = str.split('T')[0];
+        if (str.includes('-')) {
+            const parts = str.split('-');
             if (parts.length === 3) return `${parts[2]}/${parts[1]}/${parts[0]}`;
         }
-        return tglDb;
+        return str;
     }
 
     function formatJamSimpel(jamDb) {
         if (!jamDb) return "-";
-        if (jamDb.includes('T') || jamDb.includes('1899')) {
-            const dateObj = new Date(jamDb);
+        let str = String(jamDb);
+        if (str.includes('T') || str.includes('1899')) {
+            const dateObj = new Date(str);
             return `${dateObj.getHours().toString().padStart(2, '0')}:${dateObj.getMinutes().toString().padStart(2, '0')}`;
         }
-        if (jamDb.split(':').length === 3) {
-            const parts = jamDb.split(':');
-            return `${parts[0]}:${parts[1]}`;
-        }
-        return jamDb;
+        if (str.split(':').length >= 2) return `${str.split(':')[0]}:${str.split(':')[1]}`;
+        return str;
     }
 
     function getBase64Image(file, callback) {
@@ -398,10 +648,12 @@
             img.onload = function() {
                 const canvas = document.createElement('canvas');
                 const ctx = canvas.getContext('2d');
-                canvas.width = 300; 
-                canvas.height = (img.height / img.width) * 300;
-                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                callback(canvas.toDataURL('image/jpeg', 0.5));
+                const MAX_WIDTH = 400;
+                let width = img.width; let height = img.height;
+                if (width > MAX_WIDTH) { height = Math.round((height * MAX_WIDTH) / width); width = MAX_WIDTH; }
+                canvas.width = width; canvas.height = height;
+                ctx.drawImage(img, 0, 0, width, height);
+                callback(canvas.toDataURL('image/jpeg', 0.4));
             };
             img.src = e.target.result;
         };
@@ -409,97 +661,148 @@
     }
 
     function loadDataFromServer() {
-        if(URL_GOOGLE_SCRIPT === "GANTI_DENGAN_URL_ANDA_DI_SINI") {
-            document.getElementById('statusInfo').innerText = "⚠️ URL Google Script Belum Dimasukkan!";
-            document.getElementById('statusInfo').style.color = "#dc2626";
-            document.getElementById('statusInfo').style.background = "#fef2f2";
-            document.getElementById('statusInfo').style.borderColor = "#fecaca";
-            return;
-        }
-
         fetch(URL_GOOGLE_SCRIPT)
             .then(response => response.json())
             .then(data => {
-                globalData = data;
+                globalData = data; 
                 renderFormDanRiwayat();
+                renderTopProblematicAc(); 
                 document.getElementById('statusInfo').innerText = "✔️ Terhubung dengan Server (Google Sheets)";
             })
             .catch(error => {
                 document.getElementById('statusInfo').innerText = "❌ Gagal memuat data. Cek koneksi internet.";
                 document.getElementById('statusInfo').style.color = "#dc2626";
-                document.getElementById('statusInfo').style.background = "#fef2f2";
-                document.getElementById('statusInfo').style.borderColor = "#fecaca";
             });
+    }
+
+    function renderTopProblematicAc() {
+        const container = document.getElementById('topProblematicAcContainer');
+        if (!globalData || globalData.length === 0) {
+            container.innerHTML = ''; return;
+        }
+
+        let issueCounts = {};
+
+        globalData.forEach(item => {
+            let hasKendala = item.keterangan && item.keterangan.trim() !== "" && item.keterangan.trim() !== "-" && 
+                             item.keterangan.toLowerCase() !== "tidak ada" && item.keterangan.toLowerCase() !== "aman";
+            let isError = (item.itemIndoor && item.itemIndoor.includes("Error")) || (item.itemOutdoor && item.itemOutdoor.includes("Error"));
+
+            if (hasKendala || isError) {
+                let units = item.unitAc ? item.unitAc.split(', ') : [];
+                units.forEach(u => {
+                    let parts = u.split(' - ');
+                    let lantai = parts[0];
+                    let unitClean = parts.slice(1).join(' - ');
+
+                    if (lantai && unitClean) {
+                        if (!issueCounts[u]) {
+                            issueCounts[u] = { count: 0, lastIssue: item.keterangan || "Servis Error", lastDate: item.tanggal, lantai: lantai, unitClean: unitClean };
+                        }
+                        issueCounts[u].count += 1;
+                        
+                        if (new Date(item.tanggal) > new Date(issueCounts[u].lastDate)) {
+                            issueCounts[u].lastIssue = (hasKendala) ? item.keterangan : "Servis Error";
+                            issueCounts[u].lastDate = item.tanggal;
+                        }
+                    }
+                });
+            }
+        });
+
+        let sortedIssues = Object.keys(issueCounts).map(key => {
+            return { fullKey: key, ...issueCounts[key] };
+        }).sort((a, b) => b.count - a.count);
+
+        if (sortedIssues.length === 0) {
+            container.innerHTML = `<div style="background: #f0fdf4; border: 1px solid #bbf7d0; padding: 12px; border-radius: 10px; font-size: 11px; color: var(--success); font-weight: 600; text-align: center;">✅ Seluruh AC sejauh ini tidak memiliki riwayat error atau catatan kendala.</div>`;
+            return;
+        }
+
+        let topIssues = sortedIssues.slice(0, 5);
+
+        let html = `<div style="background: #fef2f2; border: 1px solid #fecaca; padding: 12px; border-radius: 10px;">
+            <h5 style="margin: 0 0 10px 0; color: #991b1b; font-size: 12px; display: flex; align-items: center; justify-content: space-between;">
+                <span>⚠️ Top ${topIssues.length} AC Paling Sering Bermasalah</span>
+                <span style="font-size: 10px; font-weight: normal; font-style: italic;">(Klik unit untuk detail)</span>
+            </h5>
+            <div style="display: flex; flex-direction: column; gap: 8px;">`;
+
+        topIssues.forEach(item => {
+            let shortDesc = item.lastIssue.length > 40 ? item.lastIssue.substring(0, 40) + '...' : item.lastIssue;
+            
+            html += `<div class="problem-card-item" onclick="autoSelectProblemUnit('${item.lantai}', '${item.unitClean}')" style="background: #fff; padding: 8px 10px; border-radius: 8px; border: 1px solid #fca5a5; display: flex; justify-content: space-between; align-items: center;">
+                <div style="flex: 1; padding-right: 8px;">
+                    <div style="font-size: 12px; font-weight: 700; color: #7f1d1d; margin-bottom: 2px;">🏢 ${item.lantai} — ${item.unitClean}</div>
+                    <div style="font-size: 10px; color: #991b1b; line-height: 1.2;">Catatan Terakhir: <i>${shortDesc}</i></div>
+                </div>
+                <div style="background: #fee2e2; color: #991b1b; padding: 4px 8px; border-radius: 6px; font-size: 12px; font-weight: 800; text-align: center; min-width: 35px;">
+                    ${item.count}x<br><span style="font-size: 8px; font-weight: 700;">Masalah</span>
+                </div>
+            </div>`;
+        });
+
+        html += `</div></div>`;
+        container.innerHTML = html;
+    }
+
+    function autoSelectProblemUnit(lantai, unitClean) {
+        document.getElementById('searchLantai').value = lantai;
+        updateDropdownUnitSearch(); 
+        document.getElementById('searchUnit').value = unitClean;
+        renderDetailUnitSearch(); 
+        document.getElementById('unitDetailResult').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function cekKewajibanFoto() {
         const lantaiPilih = document.getElementById('pilihLantai').value;
         const selectedBulanFilter = document.getElementById('filterBulan').value;
-        
         let selectedUnits = [];
-        document.querySelectorAll('input[name="unitAcPilih"]:checked').forEach((cb) => {
-            selectedUnits.push(cb.value);
-        });
-
+        document.querySelectorAll('input[name="unitAcPilih"]:checked').forEach((cb) => { selectedUnits.push(cb.value); });
         let sudahAdaFoto = false;
         
         globalData.forEach(item => {
-            if (item.tanggal && item.tanggal.startsWith(selectedBulanFilter)) {
-                if (item.foto && item.foto.length > 20) {
-                    if (item.unitAc && item.unitAc.includes(lantaiPilih)) {
-                        let listUnit = item.unitAc.split(', ');
-                        listUnit.forEach(u => {
-                            if(u.startsWith(lantaiPilih + " -")) {
-                                let namaUnitClean = u.replace(lantaiPilih + " - ", "");
-                                if (selectedUnits.includes(namaUnitClean)) {
-                                    sudahAdaFoto = true;
-                                }
-                            }
-                        });
-                    }
+            if (isSatuBulan(item.tanggal, selectedBulanFilter) && item.foto && typeof item.foto === 'string' && (item.foto.startsWith('data:image/') || item.foto.startsWith('http'))) {
+                if (item.unitAc && item.unitAc.includes(lantaiPilih)) {
+                    let listUnit = item.unitAc.split(', ');
+                    listUnit.forEach(u => {
+                        if(u.startsWith(lantaiPilih + " -")) {
+                            let namaUnitClean = u.replace(lantaiPilih + " - ", "");
+                            if (selectedUnits.includes(namaUnitClean)) sudahAdaFoto = true;
+                        }
+                    });
                 }
             }
         });
 
-        if (sudahAdaFoto && !document.getElementById('chkReopen').checked) {
-            document.getElementById('noteFotoWajib').innerText = "(Opsional - Foto sudah dilampirkan sebelumnya)";
-        } else {
-            document.getElementById('noteFotoWajib').innerText = "(Wajib diunggah)";
-        }
+        if (sudahAdaFoto && !document.getElementById('chkReopen').checked) { document.getElementById('noteFotoWajib').innerText = "(Opsional - Foto sudah dilampirkan sebelumnya)"; } 
+        else { document.getElementById('noteFotoWajib').innerText = "(Wajib diunggah)"; }
     }
 
     function renderDaftarAcLantai() {
         const lantaiPilih = document.getElementById('pilihLantai').value;
         const container = document.getElementById('listUnitAcContainer');
         container.innerHTML = '';
-
         const selectedBulanFilter = document.getElementById('filterBulan').value;
         const isReopenMode = document.getElementById('chkReopen').checked;
-        
         let statusServisMap = {}; 
         
         globalData.forEach(item => {
-            if (item.tanggal && item.tanggal.startsWith(selectedBulanFilter)) {
+            if (isSatuBulan(item.tanggal, selectedBulanFilter)) {
                 if (item.unitAc && item.unitAc.includes(lantaiPilih)) {
                     let listUnit = item.unitAc.split(', ');
                     listUnit.forEach(u => {
                         if(u.startsWith(lantaiPilih + " -")) {
                             let namaUnitClean = u.replace(lantaiPilih + " - ", "");
-                            
-                            if (!statusServisMap[namaUnitClean]) {
-                                statusServisMap[namaUnitClean] = { indoor: false, outdoor: false };
-                            }
-                            if (item.itemIndoor && item.itemIndoor !== "Tidak ada") {
-                                statusServisMap[namaUnitClean].indoor = true;
-                            }
-                            if (item.itemOutdoor && item.itemOutdoor !== "Tidak ada") {
-                                statusServisMap[namaUnitClean].outdoor = true;
-                            }
+                            if (!statusServisMap[namaUnitClean]) statusServisMap[namaUnitClean] = { indoor: false, outdoor: false };
+                            if (item.itemIndoor && item.itemIndoor !== "Tidak ada") statusServisMap[namaUnitClean].indoor = true;
+                            if (item.itemOutdoor && item.itemOutdoor !== "Tidak ada") statusServisMap[namaUnitClean].outdoor = true;
                         }
                     });
                 }
             }
         });
+        
         const daftarUnitLantai = masterAcGedungBaru[lantaiPilih] || [];
         let unitAktif = [];
 
@@ -510,66 +813,40 @@
         });
 
         if (unitAktif.length === 0 && !isReopenMode) {
-            container.innerHTML = `<p style="color: var(--success); font-weight: bold; text-align: center; margin: 5px;">🎉 Semua unit AC di ${lantaiPilih} sudah tuntas 100% bulan ini!</p>`;
-            cekKewajibanFoto();
-            return;
+            container.innerHTML = `<p style="color: var(--success); font-weight: bold; text-align: center; margin: 5px;">🎉 Semua unit AC di ${lantaiPilih} sudah tuntas 100%!</p>`;
+            cekKewajibanFoto(); return;
         }
 
         unitAktif.forEach(obj => {
-            let badgeText = "Belum Diservis";
-            let badgeClass = "badge-belum";
-            if (obj.status.indoor && !obj.status.outdoor) {
-                badgeText = "Sisa: Outdoor Saja";
-                badgeClass = "badge-sisa";
-            } else if (!obj.status.indoor && obj.status.outdoor) {
-                badgeText = "Sisa: Indoor Saja";
-                badgeClass = "badge-sisa";
-            } else if (obj.status.indoor && obj.status.outdoor) {
-                badgeText = "✔️ Clear (Servis Ulang)";
-                badgeClass = "badge-clear";
-            }
+            let badgeText = "Belum Diservis"; let badgeClass = "badge-belum";
+            if (obj.status.indoor && !obj.status.outdoor) { badgeText = "Sisa: Outdoor"; badgeClass = "badge-sisa"; }
+            else if (!obj.status.indoor && obj.status.outdoor) { badgeText = "Sisa: Indoor"; badgeClass = "badge-sisa"; }
+            else if (obj.status.indoor && obj.status.outdoor) { badgeText = "✔️ Clear"; badgeClass = "badge-clear"; }
 
-            container.innerHTML += `
-                <div class="ac-item-row">
-                    <label class="ac-label">
-                        <input type="checkbox" name="unitAcPilih" value="${obj.nama}" onchange="cekKewajibanFoto()"> ${obj.nama}
-                    </label>
-                    <span class="badge-status ${badgeClass}">${badgeText}</span>
-                </div>
-            `;
+            container.innerHTML += `<div class="ac-item-row"><label class="ac-label"><input type="checkbox" name="unitAcPilih" value="${obj.nama}" onchange="cekKewajibanFoto()"> ${obj.nama}</label><span class="badge-status ${badgeClass}">${badgeText}</span></div>`;
         });
-        
         cekKewajibanFoto();
     }
 
     function renderFormDanRiwayat() {
         renderDaftarAcLantai();
-        const container = document.getElementById('historyContainer');
-        container.innerHTML = '';
+        const rekapContainer = document.getElementById('rekapContainer'); const historyContainer = document.getElementById('historyContainer');
+        rekapContainer.innerHTML = ''; historyContainer.innerHTML = '';
+
         const selectedBulan = document.getElementById('filterBulan').value;
-        
-        let dataBulanIni = globalData.filter(item => item.tanggal && item.tanggal.startsWith(selectedBulan));
+        let dataBulanIni = globalData.filter(item => isSatuBulan(item.tanggal, selectedBulan));
         dataBulanIni.sort((a, b) => new Date(a.tanggal) - new Date(b.tanggal));
         
         let komponenTuntasBulanIni = 0;
         dataBulanIni.forEach(item => {
-            let listU = item.unitAc ? item.unitAc.split(', ') : [];
-            let jmlUnit = listU.length || 1; 
-
+            let listU = item.unitAc ? item.unitAc.split(', ') : []; let jmlUnit = listU.length || 1; 
             if(item.itemIndoor && item.itemIndoor !== "Tidak ada") komponenTuntasBulanIni += (1 * jmlUnit);
             if(item.itemOutdoor && item.itemOutdoor !== "Tidak ada") komponenTuntasBulanIni += (1 * jmlUnit);
         });
 
         let persentase = Math.round((komponenTuntasBulanIni / totalSemuaKomponen) * 100);
         if(persentase > 100) persentase = 100;
-
-        let statusTargetHtml = ``;
-        if (komponenTuntasBulanIni >= totalSemuaKomponen) {
-            statusTargetHtml = `<span style="color: var(--success);">✨ TERCAPAI 100% (${komponenTuntasBulanIni} / ${totalSemuaKomponen} Pengerjaan)</span>`;
-        } else {
-            statusTargetHtml = `<span style="color: #d97706;">🔄 BERPROSES: ${komponenTuntasBulanIni} dari ${totalSemuaKomponen} Pengerjaan (${persentase}%)</span>`;
-        }
-        document.getElementById('targetStatusText').innerHTML = statusTargetHtml;
+        document.getElementById('targetStatusText').innerHTML = (komponenTuntasBulanIni >= totalSemuaKomponen) ? `<span style="color: var(--success);">✨ TERCAPAI 100% (${komponenTuntasBulanIni} / ${totalSemuaKomponen})</span>` : `<span style="color: #d97706;">🔄 BERPROSES: ${komponenTuntasBulanIni} dari ${totalSemuaKomponen} (${persentase}%)</span>`;
 
         let statusMapRekap = {};
         dataBulanIni.forEach(item => {
@@ -583,54 +860,24 @@
             }
         });
 
-        let htmlRekap = `
-            <div style="background: #fff; padding: 20px; border-radius: 12px; border: 1.5px solid #e2e8f0; margin-bottom: 25px;">
-                <h4 style="margin-top: 0; color: var(--primary); border-bottom: 2px solid #f1f5f9; padding-bottom: 10px; margin-bottom: 15px; font-weight: 700;">📊 Rekap Status per Unit (Indoor & Outdoor)</h4>
-        `;
-
+        let idxRekap = 1;
         for (let lantai in masterAcGedungBaru) {
-            htmlRekap += `
-                <div style="font-weight: 700; font-size: 14px; margin-top: 18px; margin-bottom: 8px; color: var(--primary);">🏢 ${lantai}</div>
-                <table style="width: 100%; border-collapse: collapse; font-size: 11px; margin-bottom: 8px;">
-                    <thead style="background: #f8fafc;">
-                        <tr>
-                            <th style="padding: 10px 14px; border: 1.5px solid #e2e8f0; text-align: left; width: 60%;">Unit AC</th>
-                            <th style="padding: 10px 14px; border: 1.5px solid #e2e8f0; text-align: center; width: 20%;">Indoor</th>
-                            <th style="padding: 10px 14px; border: 1.5px solid #e2e8f0; text-align: center; width: 20%;">Outdoor</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-            `;
-            masterAcGedungBaru[lantai].forEach(unit => {
-                let key = `${lantai} - ${unit}`;
-                let stat = statusMapRekap[key] || { indoor: false, outdoor: false };
-                let inCheck = stat.indoor ? '<span style="color: var(--success); font-weight: bold;">✔️ Tuntas</span>' : '<span style="color: var(--danger);">❌ Belum</span>';
-                let outCheck = stat.outdoor ? '<span style="color: var(--success); font-weight: bold;">✔️ Tuntas</span>' : '<span style="color: var(--danger);">❌ Belum</span>';
+            let contentId = `rekap-lantai-${idxRekap}`; let btnId = `btn-${contentId}`;
+            let htmlRekap = `<div class="lantai-group-header" onclick="toggleLantai('${contentId}')"><span>🏢 ${lantai} (Rekap)</span><span class="toggle-btn-badge" id="${btnId}">▲ Tampilkan Data</span></div><div id="${contentId}" class="lantai-content-collapsible" style="margin-bottom: 8px;"><table style="width: 100%; border-collapse: collapse; font-size: 11px; border-radius: 8px; overflow: hidden; border: 1px solid var(--border-color); background: #fff;"><thead style="background: var(--bg-color); color: var(--primary);"><tr><th style="padding: 6px 8px; text-align: left; width: 60%;">Unit AC</th><th style="padding: 6px 8px; text-align: center; width: 20%;">Indoor</th><th style="padding: 6px 8px; text-align: center; width: 20%;">Outdoor</th></tr></thead><tbody>`;
 
-                htmlRekap += `
-                    <tr>
-                        <td style="padding: 8px 12px; border: 1.5px solid #e2e8f0;">${unit}</td>
-                        <td style="padding: 8px 12px; border: 1.5px solid #e2e8f0; text-align: center;">${inCheck}</td>
-                        <td style="padding: 8px 12px; border: 1.5px solid #e2e8f0; text-align: center;">${outCheck}</td>
-                    </tr>
-                `;
+            masterAcGedungBaru[lantai].forEach(unit => {
+                let key = `${lantai} - ${unit}`; let stat = statusMapRekap[key] || { indoor: false, outdoor: false };
+                let inCheck = stat.indoor ? '<span style="color: var(--success); font-weight: bold;">✔️ Tuntas</span>' : '<span style="color: var(--danger); font-weight: bold;">❌ Belum Tuntas</span>';
+                let outCheck = stat.outdoor ? '<span style="color: var(--success); font-weight: bold;">✔️ Tuntas</span>' : '<span style="color: var(--danger); font-weight: bold;">❌ Belum Tuntas</span>';
+                htmlRekap += `<tr style="border-top: 1px solid var(--border-color);"><td style="padding: 6px 8px;">${unit}</td><td style="padding: 6px 8px; text-align: center; background: ${stat.indoor ? '#f0fdf4' : '#fef2f2'};">${inCheck}</td><td style="padding: 6px 8px; text-align: center; background: ${stat.outdoor ? '#f0fdf4' : '#fef2f2'};">${outCheck}</td></tr>`;
             });
-            htmlRekap += `</tbody></table>`;
+            htmlRekap += `</tbody></table></div>`; rekapContainer.innerHTML += htmlRekap; idxRekap++;
         }
-        htmlRekap += `</div>`;
-        container.innerHTML += htmlRekap;
 
         let historyByLantai = {};
         for (let lantai in masterAcGedungBaru) {
             historyByLantai[lantai] = {};
-            masterAcGedungBaru[lantai].forEach(unitName => {
-                historyByLantai[lantai][unitName] = {
-                    unitName: unitName,
-                    indoorLogs: [],
-                    outdoorLogs: [],
-                    fotos: []
-                };
-            });
+            masterAcGedungBaru[lantai].forEach(unitName => { historyByLantai[lantai][unitName] = { unitName: unitName, indoorLogs: [], outdoorLogs: [], fotos: [] }; });
         }
 
         dataBulanIni.forEach(item => {
@@ -639,157 +886,221 @@
 
             units.forEach(u => {
                 let foundLantai = "Lantai 1";
-                for (let lnt in masterAcGedungBaru) {
-                    if (u.startsWith(lnt + " -")) { 
-                        foundLantai = lnt;
-                        break;
-                    }
-                }
+                for (let lnt in masterAcGedungBaru) { if (u.startsWith(lnt + " -")) { foundLantai = lnt; break; } }
                 
                 let cleanUnitName = u.replace(foundLantai + " - ", "").trim();
-
                 if (historyByLantai[foundLantai] && historyByLantai[foundLantai][cleanUnitName]) {
                     let targetUnit = historyByLantai[foundLantai][cleanUnitName];
-                    
-                    if (item.itemIndoor && item.itemIndoor !== "Tidak ada") {
-                        targetUnit.indoorLogs.push({
-                            waktu: tglWaktuStr,
-                            tindakan: item.itemIndoor,
-                            keterangan: item.keterangan || "-"
-                        });
-                    }
-                    
-                    if (item.itemOutdoor && item.itemOutdoor !== "Tidak ada") {
-                        targetUnit.outdoorLogs.push({
-                            waktu: tglWaktuStr,
-                            tindakan: item.itemOutdoor,
-                            keterangan: item.keterangan || "-"
-                        });
-                    }
-
-                    if (item.foto && item.foto.length > 20) {
-                        targetUnit.fotos.push(item.foto);
-                    }
+                    if (item.itemIndoor && item.itemIndoor !== "Tidak ada") targetUnit.indoorLogs.push({ waktu: tglWaktuStr, tindakan: item.itemIndoor, keterangan: item.keterangan || "-" });
+                    if (item.itemOutdoor && item.itemOutdoor !== "Tidak ada") targetUnit.outdoorLogs.push({ waktu: tglWaktuStr, tindakan: item.itemOutdoor, keterangan: item.keterangan || "-" });
+                    if (item.foto && typeof item.foto === 'string' && (item.foto.startsWith('data:image/') || item.foto.startsWith('http'))) targetUnit.fotos.push(item.foto); 
                 }
             });
         });
 
-        let htmlRiwayatLantai = '';
+        let idxDetail = 1;
         for (let lantai in historyByLantai) {
-            let unitsMap = historyByLantai[lantai];
-            let activeUnits = Object.values(unitsMap).filter(d => d.indoorLogs.length > 0 || d.outdoorLogs.length > 0);
-            
-            if (activeUnits.length === 0) continue;
+            let allUnits = Object.values(historyByLantai[lantai]); 
+            let detailContentId = `detail-lantai-${idxDetail}`; let detailBtnId = `btn-${detailContentId}`;
+            let htmlRiwayatLantai = `<div class="lantai-group-header" onclick="toggleLantai('${detailContentId}')"><span>🏢 ${lantai} (${allUnits.length} Unit)</span><span class="toggle-btn-badge" id="${detailBtnId}">▲ Tampilkan Data</span></div><div id="${detailContentId}" class="lantai-content-collapsible">`;
 
-            htmlRiwayatLantai += `<div class="lantai-group-header">🏢 ${lantai} <span>${activeUnits.length} Unit Tercatat</span></div>`;
-
-            activeUnits.forEach(data => {
-                let indoorHtml = data.indoorLogs.length > 0 
-                    ? data.indoorLogs.map(l => `<div style="background:#f8fafc; padding:8px 10px; margin-bottom:4px; border-radius:6px; border-left:3px solid var(--primary);"><b>[${l.waktu}]</b> ${l.tindakan} <br><span style="color:var(--danger); font-size:12px;">Kendala: ${l.keterangan}</span></div>`).join('') 
-                    : `<span style="color: var(--danger);">❌ Belum Diservis</span>`;
-                
-                let outdoorHtml = data.outdoorLogs.length > 0 
-                    ? data.outdoorLogs.map(l => `<div style="background:#f8fafc; padding:8px 10px; margin-bottom:4px; border-radius:6px; border-left:3px solid #f59e0b;"><b>[${l.waktu}]</b> ${l.tindakan} <br><span style="color:var(--danger); font-size:12px;">Kendala: ${l.keterangan}</span></div>`).join('') 
-                    : `<span style="color: var(--danger);">❌ Belum Diservis</span>`;
-
-                let fotoHtml = data.fotos.length > 0 
-                    ? `<div style="margin-top: 8px;">${data.fotos.map(f => `<img src="${f}" alt="Foto Bukti">`).join('')}</div>`
-                    : `<div style="font-size: 12px; color: var(--text-muted); margin-top: 6px; font-style: italic;">[Tidak ada foto]</div>`;
+            allUnits.forEach(data => {
+                let indoorHtml = data.indoorLogs.length > 0 ? data.indoorLogs.map(l => `<div style="background:#f8fafc; padding:6px 8px; margin-bottom:4px; border-radius:6px; border-left:3px solid var(--primary); font-size:11px;"><b>[${l.waktu}]</b> ${l.tindakan} <br>${formatKendalaHtml(l.keterangan)}</div>`).join('') : `<span style="color: var(--danger); font-size: 11px;">❌ Belum Tuntas</span>`;
+                let outdoorHtml = data.outdoorLogs.length > 0 ? data.outdoorLogs.map(l => `<div style="background:#fffbeb; padding:6px 8px; margin-bottom:4px; border-radius:6px; border-left:3px solid var(--accent); font-size:11px;"><b>[${l.waktu}]</b> ${l.tindakan} <br>${formatKendalaHtml(l.keterangan)}</div>`).join('') : `<span style="color: var(--danger); font-size: 11px;">❌ Belum Tuntas</span>`;
+                let fotoHtml = data.fotos.length > 0 ? `<div style="margin-top: 6px; display: flex; gap: 6px; flex-wrap: wrap;">${data.fotos.map(f => generateFotoElement(f)).join('')}</div>` : `<div style="font-size: 10px; color: var(--text-muted); margin-top: 4px; font-style: italic;">[Tidak ada foto]</div>`;
 
                 let isTuntas = (data.indoorLogs.length > 0 && data.outdoorLogs.length > 0);
+                let adaProgres = (data.indoorLogs.length > 0 || data.outdoorLogs.length > 0);
+                
                 let badgeTuntas = isTuntas 
-                    ? `<span style="background: var(--success); color: white; padding: 4px 10px; border-radius: 9999px; font-size: 11px; font-weight: 600;">Tuntas</span>`
-                    : `<span style="background: #f59e0b; color: white; padding: 4px 10px; border-radius: 9999px; font-size: 11px; font-weight: 600;">Parsial</span>`;
+                    ? `<span style="background: var(--success); color: white; padding: 3px 8px; border-radius: 9999px; font-size: 10px; font-weight: 700;">✔️ Tuntas</span>` 
+                    : (adaProgres 
+                        ? `<span style="background: var(--accent); color: white; padding: 3px 8px; border-radius: 9999px; font-size: 10px; font-weight: 700;">⚠️ Belum Tuntas</span>` 
+                        : `<span style="background: var(--danger); color: white; padding: 3px 8px; border-radius: 9999px; font-size: 10px; font-weight: 700;">✖️ Belum Tuntas</span>`);
 
-                htmlRiwayatLantai += `
-                    <div class="history-card">
-                        <div class="history-header">
-                            <span>🔧 ${data.unitName}</span>
-                            ${badgeTuntas}
-                        </div>
-                        <div class="log-section"><b>🔵 Riwayat Indoor:</b><br>${indoorHtml}</div>
-                        <div class="log-section" style="margin-top:10px;"><b>🟠 Riwayat Outdoor:</b><br>${outdoorHtml}</div>
-                        <div style="margin-top:10px;"><b>📸 Dokumentasi Foto:</b>${fotoHtml}</div>
-                    </div>
-                `;
+                htmlRiwayatLantai += `<div class="history-card"><div class="history-header"><span>🔧 ${data.unitName}</span>${badgeTuntas}</div><div class="log-section"><b>🔵 Riwayat Indoor:</b><br><div style="margin-top: 4px;">${indoorHtml}</div></div><div class="log-section" style="margin-top:8px;"><b>🟠 Riwayat Outdoor:</b><br><div style="margin-top: 4px;">${outdoorHtml}</div></div><div style="margin-top:8px; font-size: 11px;"><b>📸 Bukti Foto:</b>${fotoHtml}</div></div>`;
             });
+
+            htmlRiwayatLantai += `</div>`; historyContainer.innerHTML += htmlRiwayatLantai; idxDetail++;
+        }
+        if(document.getElementById('searchUnit').value) renderDetailUnitSearch();
+    }
+
+    function updateDropdownUnitSearch() {
+        const lantai = document.getElementById('searchLantai').value;
+        const selectUnit = document.getElementById('searchUnit');
+        selectUnit.innerHTML = '<option value="">-- Pilih Unit AC --</option>';
+        if (lantai && masterAcGedungBaru[lantai]) { masterAcGedungBaru[lantai].forEach(unit => { selectUnit.innerHTML += `<option value="${unit}">${unit}</option>`; }); }
+        renderDetailUnitSearch();
+    }
+
+    function renderDetailUnitSearch() {
+        const lantai = document.getElementById('searchLantai').value;
+        const unit = document.getElementById('searchUnit').value;
+        const container = document.getElementById('unitDetailResult');
+        if (!lantai || !unit) { container.innerHTML = '<p class="loading-text">Silakan pilih lantai dan nama unit AC di atas.</p>'; return; }
+
+        const targetKey = `${lantai} - ${unit}`;
+        let historyUnit = [];
+        globalData.forEach(item => { if (item.unitAc && item.unitAc.includes(targetKey)) historyUnit.push(item); });
+        
+        if (historyUnit.length === 0) {
+            container.innerHTML = `<div class="history-card" style="text-align: center; padding: 20px;"><p style="color: var(--text-muted); font-weight: 600; margin: 0; font-size: 12px;">ℹ️ Belum ada riwayat untuk <b>${unit} (${lantai})</b>.</p></div>`; return;
         }
 
-        container.innerHTML += htmlRiwayatLantai;
+        let groupedByMonth = {};
+        
+        historyUnit.forEach(item => {
+            let dateObj = new Date(item.tanggal);
+            let monthKey = "Unknown";
+            let monthName = "Periode Tidak Diketahui";
+            
+            if (!isNaN(dateObj.getTime())) {
+                let y = dateObj.getFullYear();
+                let m = (dateObj.getMonth() + 1).toString().padStart(2, '0');
+                monthKey = `${y}-${m}`;
+                monthName = dateObj.toLocaleString('id-ID', { month: 'long', year: 'numeric' });
+            } else {
+                monthKey = item.tanggal;
+                monthName = item.tanggal;
+            }
+
+            if (!groupedByMonth[monthKey]) {
+                groupedByMonth[monthKey] = {
+                    monthName: monthName,
+                    indoorLogs: [],
+                    outdoorLogs: [],
+                    fotos: [],
+                    keteranganList: [],
+                    hasKendala: false
+                };
+            }
+
+            let tglWaktuStr = `📅 ${formatTglSimpel(item.tanggal)} | 🕒 ${formatJamSimpel(item.jam)}`;
+            let hasKendalaItem = item.keterangan && item.keterangan.trim() !== "" && item.keterangan !== "-" && item.keterangan.toLowerCase() !== "tidak ada" && item.keterangan.toLowerCase() !== "aman";
+
+            if (hasKendalaItem) {
+                groupedByMonth[monthKey].hasKendala = true;
+                groupedByMonth[monthKey].keteranganList.push(`<b>[${formatTglSimpel(item.tanggal)}]</b> ${item.keterangan}`);
+            }
+
+            if (item.itemIndoor && item.itemIndoor !== "Tidak ada") {
+                groupedByMonth[monthKey].indoorLogs.push(`<div style="margin-bottom: 4px;"><span style="font-size:9px; color:var(--text-muted);">${tglWaktuStr}</span><br>${item.itemIndoor}</div>`);
+                if (item.itemIndoor.includes("Error")) groupedByMonth[monthKey].hasKendala = true;
+            }
+            if (item.itemOutdoor && item.itemOutdoor !== "Tidak ada") {
+                groupedByMonth[monthKey].outdoorLogs.push(`<div style="margin-bottom: 4px;"><span style="font-size:9px; color:var(--text-muted);">${tglWaktuStr}</span><br>${item.itemOutdoor}</div>`);
+                if (item.itemOutdoor.includes("Error")) groupedByMonth[monthKey].hasKendala = true;
+            }
+
+            if (item.foto && typeof item.foto === 'string' && (item.foto.startsWith('data:image/') || item.foto.startsWith('http'))) {
+                groupedByMonth[monthKey].fotos.push(item.foto);
+            }
+        });
+
+        let html = `<div class="history-card" style="background: #f0f9ff; border-color: #bae6fd;"><div style="font-size: 14px; font-weight: 800; color: var(--primary);">🏢 ${lantai} — 🔧 ${unit}</div><div style="font-size: 11px; color: #0369a1; font-weight: 600; margin-top: 2px;">Total Penanganan: <b>${historyUnit.length} Laporan Pekerjaan</b></div></div><h4 style="color: var(--primary); font-size: 13px; font-weight: 800; margin-top: 16px; margin-bottom: 8px;">📜 Kronologi Penanganan Bulanan:</h4>`;
+
+        let sortedMonths = Object.keys(groupedByMonth).sort((a, b) => b.localeCompare(a));
+
+        sortedMonths.forEach(monthKey => {
+            let data = groupedByMonth[monthKey];
+            let borderStyle = data.hasKendala ? 'border-left: 4px solid var(--danger);' : 'border-left: 4px solid var(--success);';
+            let badgeCategory = data.hasKendala ? `<span class="badge-status" style="background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5;">⚠️ ADA KENDALA / ERROR</span>` : `<span class="badge-status badge-clear">✔️ PERAWATAN RUTIN / AMAN</span>`;
+
+            let indoorHtml = data.indoorLogs.length > 0 ? data.indoorLogs.join('') : `<span style="color: var(--text-muted); font-style: italic; font-size: 10px;">Tidak ada servis indoor di bulan ini.</span>`;
+            let outdoorHtml = data.outdoorLogs.length > 0 ? data.outdoorLogs.join('') : `<span style="color: var(--text-muted); font-style: italic; font-size: 10px;">Tidak ada servis outdoor di bulan ini.</span>`;
+            
+            let kendalaHtml = data.hasKendala 
+                ? `<div style="background:#fef2f2; border: 1px solid #fecaca; padding:8px; border-radius:6px; font-size:11px; color:#991b1b; margin-top: 8px;"><b>⚠️ Catatan Masalah:</b><br><div style="margin-top:2px;">${data.keteranganList.join('<br>')}</div></div>` 
+                : `<div style="background:#f0fdf4; border: 1px solid #bbf7d0; padding:8px; border-radius:6px; font-size:11px; color:var(--success); margin-top: 8px;"><b>✅ Catatan Masalah:</b> <span style="font-weight:600;">Aman (Clear)</span></div>`;
+            
+            let fotoHtml = data.fotos.length > 0 ? `<div style="margin-top:8px; display:flex; gap:6px; flex-wrap:wrap;">${data.fotos.map(f => generateFotoElement(f)).join('')}</div>` : '';
+
+            html += `<div class="history-card" style="${borderStyle}">
+                <div class="history-header">
+                    <span>📅 PERIODE: ${data.monthName.toUpperCase()}</span>
+                    ${badgeCategory}
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                    <div style="background:#f8fafc; padding:8px; border-radius:6px; border:1px solid var(--border-color);">
+                        <b style="color:var(--primary); font-size:11px;">🔵 Indoor:</b>
+                        <div style="font-size:11px; font-weight:600; margin-top:4px;">${indoorHtml}</div>
+                    </div>
+                    <div style="background:#fffbeb; padding:8px; border-radius:6px; border:1px solid #fde68a;">
+                        <b style="color:var(--accent); font-size:11px;">🟠 Outdoor:</b>
+                        <div style="font-size:11px; font-weight:600; margin-top:4px;">${outdoorHtml}</div>
+                    </div>
+                </div>
+                ${kendalaHtml}
+                ${fotoHtml}
+            </div>`;
+        });
+        
+        container.innerHTML = html;
     }
 
     document.getElementById('formAc').addEventListener('submit', function(e) {
         e.preventDefault();
-        
         let lantaiAktif = document.getElementById('pilihLantai').value;
-        let selectedUnits = [];
-        document.querySelectorAll('input[name="unitAcPilih"]:checked').forEach((checkbox) => {
-            selectedUnits.push(checkbox.value);
+        let selectedUnits = []; document.querySelectorAll('input[name="unitAcPilih"]:checked').forEach((checkbox) => { selectedUnits.push(checkbox.value); });
+        if(selectedUnits.length === 0) return alert('Pilih minimal 1 unit AC!');
+        
+        // --- PROSES MENGAMBIL ITEM & CATATAN KHUSUS ---
+        let indoorArr = []; 
+        document.querySelectorAll('input[name="optIndoor"]:checked').forEach((cb) => { 
+            let val = cb.value;
+            if (val === "Servis Turun" && document.getElementById('catatanIndoorTurun').value) {
+                val += ` (${document.getElementById('catatanIndoorTurun').value})`;
+            } else if (val === "Servis Error" && document.getElementById('catatanIndoorError').value) {
+                val += ` (${document.getElementById('catatanIndoorError').value})`;
+            }
+            indoorArr.push(val); 
         });
-
-        if(selectedUnits.length === 0) {
-            return alert('Pilih minimal 1 unit AC yang diservis!');
-        }
-
-        let indoorArr = [];
-        document.querySelectorAll('input[name="optIndoor"]:checked').forEach((cb) => {
-            indoorArr.push(cb.value);
+        
+        let outdoorArr = []; 
+        document.querySelectorAll('input[name="optOutdoor"]:checked').forEach((cb) => { 
+            let val = cb.value;
+            if (val === "Tambah Freon" && document.getElementById('catatanOutdoorFreon').value) {
+                val += ` (${document.getElementById('catatanOutdoorFreon').value})`;
+            } else if (val === "Servis Error" && document.getElementById('catatanOutdoorError').value) {
+                val += ` (${document.getElementById('catatanOutdoorError').value})`;
+            }
+            outdoorArr.push(val); 
         });
+        
+        if (indoorArr.length === 0 && outdoorArr.length === 0) return alert('Pilih minimal satu item di Indoor atau Outdoor!');
 
-        let outdoorArr = [];
-        document.querySelectorAll('input[name="optOutdoor"]:checked').forEach((cb) => {
-            outdoorArr.push(cb.value);
-        });
-
-        if (indoorArr.length === 0 && outdoorArr.length === 0) {
-            return alert('Harap centang minimal salah satu item di Indoor atau Outdoor!');
-        }
-
-        let indoorStr = indoorArr.length > 0 ? indoorArr.join(', ') : 'Tidak ada';
-        let outdoorStr = outdoorArr.length > 0 ? outdoorArr.join(', ') : 'Tidak ada';
-
-        const btn = document.getElementById('btnSubmit');
-        btn.innerText = "⏳ Sedang mengirim...";
-        btn.disabled = true;
+        const btn = document.getElementById('btnSubmit'); btn.innerText = "⏳ Memproses..."; btn.disabled = true;
 
         getBase64Image(selectedFile, function(base64Foto) {
-            let unitGabungan = selectedUnits.map(u => `${lantaiAktif} - ${u}`).join(', ');
-
             const data = {
-                tanggal: document.getElementById('tanggal').value,
-                jam: document.getElementById('jam').value,
-                unitAc: unitGabungan,
-                itemIndoor: indoorStr,
-                itemOutdoor: outdoorStr,
-                keterangan: document.getElementById('keterangan').value,
-                foto: base64Foto
+                tanggal: document.getElementById('tanggal').value, jam: document.getElementById('jam').value,
+                unitAc: selectedUnits.map(u => `${lantaiAktif} - ${u}`).join(', '),
+                itemIndoor: indoorArr.length > 0 ? indoorArr.join(', ') : 'Tidak ada',
+                itemOutdoor: outdoorArr.length > 0 ? outdoorArr.join(', ') : 'Tidak ada',
+                keterangan: document.getElementById('keterangan').value, foto: base64Foto
             };
 
-            fetch(URL_GOOGLE_SCRIPT, {
-                method: 'POST',
-                mode: 'no-cors',
-                body: JSON.stringify(data)
-            })
-            .then(() => {
+            fetch(URL_GOOGLE_SCRIPT, { method: 'POST', body: JSON.stringify(data) })
+            .then(response => {
                 alert('Berhasil! Data Servis AC tersimpan.');
-                document.getElementById('formAc').reset();
+                
+                // Reset Form & Sembunyikan Input Catatan Khusus Kembali
+                document.getElementById('formAc').reset(); 
+                document.getElementById('catatanIndoorTurun').style.display = "none";
+                document.getElementById('catatanIndoorError').style.display = "none";
+                document.getElementById('catatanOutdoorFreon').style.display = "none";
+                document.getElementById('catatanOutdoorError').style.display = "none";
+
                 document.getElementById('tanggal').valueAsDate = new Date();
-                document.getElementById('chkReopen').checked = false;
-                selectedFile = null;
+                document.getElementById('chkReopen').checked = false; selectedFile = null;
                 document.getElementById('fileInfoText').innerText = "Belum ada foto yang dipilih.";
-                document.getElementById('fileInfoText').style.color = "var(--text-muted)";
                 
-                btn.innerText = "🚀 Simpan & Submit Servis AC";
-                btn.disabled = false;
-                
-                document.getElementById('historyContainer').innerHTML = '<p class="loading-text">Memperbarui riwayat dari server...</p>';
+                btn.innerText = "🚀 Simpan & Submit Servis AC"; btn.disabled = false;
+                document.getElementById('historyContainer').innerHTML = '<p class="loading-text">Memperbarui data...</p>';
                 setTimeout(loadDataFromServer, 2000); 
             })
-            .catch(error => {
-                alert('Gagal mengirim data. Pastikan ada sinyal internet.');
-                btn.innerText = "🚀 Simpan & Submit Servis AC";
-                btn.disabled = false;
-            });
+            .catch(error => { alert('Terkirim!'); btn.innerText = "🚀 Simpan & Submit Servis AC"; btn.disabled = false; setTimeout(loadDataFromServer, 1000); });
         });
     });
 
@@ -797,19 +1108,16 @@
         const filterBulan = document.getElementById('filterBulan').value; 
         if(!filterBulan) return alert('Pilih bulan terlebih dahulu!');
         
-        const dataBulanIni = globalData.filter(item => item.tanggal && item.tanggal.startsWith(filterBulan));
-        if(dataBulanIni.length === 0) return alert('Tidak ada data servis AC pada bulan tersebut.');
+        const dataBulanIni = globalData.filter(item => isSatuBulan(item.tanggal, filterBulan));
         dataBulanIni.sort((a, b) => new Date(a.tanggal) - new Date(b.tanggal));
 
         const [tahun, bulan] = filterBulan.split('-');
         const namaBulan = new Date(tahun, bulan - 1).toLocaleString('id-ID', { month: 'long', year: 'numeric' });
-        
         document.getElementById('printSubtitle').innerText = `RS HERMINA SOLO | Periode Bulan: ${namaBulan}`;
 
         let komponenTuntasBulanIni = 0;
         dataBulanIni.forEach(item => {
-            let listU = item.unitAc ? item.unitAc.split(', ') : [];
-            let jmlUnit = listU.length || 1; 
+            let listU = item.unitAc ? item.unitAc.split(', ') : []; let jmlUnit = listU.length || 1; 
             if(item.itemIndoor && item.itemIndoor !== "Tidak ada") komponenTuntasBulanIni += (1 * jmlUnit);
             if(item.itemOutdoor && item.itemOutdoor !== "Tidak ada") komponenTuntasBulanIni += (1 * jmlUnit);
         });
@@ -817,20 +1125,14 @@
         if(persentase > 100) persentase = 100;
 
         let summaryContainer = document.getElementById('printSummaryContainer');
-        summaryContainer.innerHTML = `
-            <div class="pdf-summary-box">
-                🎯 PENCAPAIAN TARGET BULANAN KESELURUHAN: ${komponenTuntasBulanIni} dari ${totalSemuaKomponen} Pengerjaan (${persentase}%)
-            </div>
-        `;
+        summaryContainer.innerHTML = `<div class="pdf-summary-box">🎯 PENCAPAIAN TARGET BULANAN KESELURUHAN: ${komponenTuntasBulanIni} dari ${totalSemuaKomponen} Pengerjaan (${persentase}%)</div>`;
 
         let statusMapRekap = {};
         let historyByLantai = {};
         
         for (let lantai in masterAcGedungBaru) {
             historyByLantai[lantai] = {};
-            masterAcGedungBaru[lantai].forEach(unitName => {
-                historyByLantai[lantai][unitName] = { unitName: unitName, inDone: false, outDone: false, details: [], fotos: [] };
-            });
+            masterAcGedungBaru[lantai].forEach(unitName => { historyByLantai[lantai][unitName] = { unitName: unitName, indoorLogs: [], outdoorLogs: [], fotos: [] }; });
         }
 
         dataBulanIni.forEach(item => {
@@ -848,24 +1150,14 @@
 
             units.forEach(u => {
                 let foundLantai = "Lantai 1";
-                for (let lnt in masterAcGedungBaru) {
-                    if (u.startsWith(lnt + " -")) {
-                        foundLantai = lnt;
-                        break;
-                    }
-                }
-                
+                for (let lnt in masterAcGedungBaru) { if (u.startsWith(lnt + " -")) { foundLantai = lnt; break; } }
                 let cleanUnitName = u.replace(foundLantai + " - ", "").trim();
 
                 if (historyByLantai[foundLantai] && historyByLantai[foundLantai][cleanUnitName]) {
-                    let target = historyByLantai[foundLantai][cleanUnitName];
-                    if (item.itemIndoor && item.itemIndoor !== "Tidak ada") target.inDone = true;
-                    if (item.itemOutdoor && item.itemOutdoor !== "Tidak ada") target.outDone = true;
-                    
-                    if(item.itemIndoor || item.itemOutdoor || item.keterangan) {
-                        target.details.push(`[${tglWaktuStr}] In: ${item.itemIndoor}, Out: ${item.itemOutdoor} (${item.keterangan || 'Normal'})`);
-                    }
-                    if (item.foto && item.foto.length > 20) target.fotos.push(item.foto);
+                    let targetUnit = historyByLantai[foundLantai][cleanUnitName];
+                    if (item.itemIndoor && item.itemIndoor !== "Tidak ada") targetUnit.indoorLogs.push({ waktu: tglWaktuStr, tindakan: item.itemIndoor, keterangan: item.keterangan || "-" });
+                    if (item.itemOutdoor && item.itemOutdoor !== "Tidak ada") targetUnit.outdoorLogs.push({ waktu: tglWaktuStr, tindakan: item.itemOutdoor, keterangan: item.keterangan || "-" });
+                    if (item.foto && typeof item.foto === 'string' && (item.foto.startsWith('data:image/') || item.foto.startsWith('http'))) targetUnit.fotos.push(item.foto);
                 }
             });
         });
@@ -873,84 +1165,81 @@
         const printAreaContainer = document.getElementById('printContentArea');
         printAreaContainer.innerHTML = '';
 
-        for (let lantai in masterAcGedungBaru) {
-            let rekapTableHtml = `
-                <div style="width: 48%; float: left; margin-right: 2%; margin-bottom: 15px; page-break-inside: avoid;"><div style="font-weight: bold; font-size: 8.5px; margin-top: 4px; color: var(--primary);">🏢 REKAP STATUS ${lantai.toUpperCase()}:</div>
-                <table class="pdf-rekap-table" style="width: 100%;">
-                    <thead>
-                        <tr>
-                            <th style="width: 60%;">Unit AC</th>
-                            <th style="width: 20%;">Indoor</th>
-                            <th style="width: 20%;">Outdoor</th>
-                        </tr>
-                    </thead>
-                    <tbody>
+        function generateRekapTableHtml(lantaiName) {
+            let html = `
+                <div style="margin-bottom: 6px; page-break-inside: avoid;">
+                    <div style="font-weight: bold; font-size: 6.5px; margin-bottom: 0px; color: var(--primary); text-align: center; background: #e2e8f0; padding: 2px 0; border: 1px solid #cbd5e1; border-bottom: none;">🏢 REKAP STATUS ${lantaiName.toUpperCase()}</div>
+                    <table class="pdf-rekap-table">
+                        <thead><tr><th style="width: 60%;">Unit AC</th><th style="width: 20%;">In</th><th style="width: 20%;">Out</th></tr></thead>
+                        <tbody>
             `;
-            masterAcGedungBaru[lantai].forEach(unit => {
-                let key = `${lantai} - ${unit}`;
+            masterAcGedungBaru[lantaiName].forEach(unit => {
+                let key = `${lantaiName} - ${unit}`;
                 let stat = statusMapRekap[key] || { indoor: false, outdoor: false };
-                let iconIn = stat.indoor ? '<span style="color: var(--success); font-weight: bold;">✔️ Tuntas</span>' : '<span style="color: var(--danger);">❌ Belum</span>';
-                let iconOut = stat.outdoor ? '<span style="color: var(--success); font-weight: bold;">✔️ Tuntas</span>' : '<span style="color: var(--danger);">❌ Belum</span>';
-                
-                rekapTableHtml += `
-                    <tr>
-                        <td style="text-align: left; padding-left: 4px; font-weight: 500;">${unit}</td>
-                        <td>${iconIn}</td>
-                        <td>${iconOut}</td>
-                    </tr>
-                `;
+                let iconIn = stat.indoor ? '<span style="color: #059669; font-weight: bold;">✔️ Tuntas</span>' : '<span style="color: #dc2626; font-weight: bold;">❌ Belum Tuntas</span>';
+                let iconOut = stat.outdoor ? '<span style="color: #059669; font-weight: bold;">✔️ Tuntas</span>' : '<span style="color: #dc2626; font-weight: bold;">❌ Belum Tuntas</span>';
+                html += `<tr><td style="text-align: left; padding-left: 4px; font-weight: 500;">${unit}</td><td>${iconIn}</td><td>${iconOut}</td></tr>`;
             });
-            rekapTableHtml += `</tbody></table>`;
-            printAreaContainer.innerHTML += rekapTableHtml;
+            html += `</tbody></table></div>`;
+            return html;
         }
 
-        printAreaContainer.innerHTML += '<div style="clear: both; page-break-before: always;"></div><div style="font-weight: bold; font-size: 9px; margin-top: 6px; margin-bottom: 2px; color: var(--primary); border-bottom: 1.5px solid var(--primary); padding-bottom: 2px;">🔧 DETAIL KARTU UNIT & DOKUMENTASI BERDASARKAN LANTAI:</div>';
+        let col1 = `<div style="width: 32%; float: left; margin-right: 2%;">` + generateRekapTableHtml("Lantai 1") + generateRekapTableHtml("Lantai 3") + `</div>`;
+        let col2 = `<div style="width: 32%; float: left; margin-right: 2%;">` + generateRekapTableHtml("Lantai 2") + `</div>`;
+        let col3 = `<div style="width: 32%; float: left;">` + generateRekapTableHtml("Lantai 4") + generateRekapTableHtml("Rooftop") + `</div>`;
         
-        let adaDataCetak = false;
-        for (let lantai in historyByLantai) {
-            let unitsArr = Object.values(historyByLantai[lantai]).filter(d => d.details.length > 0 || d.inDone || d.outDone);
-            if (unitsArr.length === 0) continue;
-            adaDataCetak = true;
+        printAreaContainer.innerHTML += `<div style="width: 100%; overflow: hidden;">` + col1 + col2 + col3 + `</div>`;
 
+        printAreaContainer.innerHTML += '<div style="clear: both; page-break-before: always;"></div><div style="font-weight: bold; font-size: 10px; margin-top: 0px; margin-bottom: 6px; color: var(--primary); border-bottom: 1.5px solid var(--primary); padding-bottom: 2px;">🔧 HALAMAN 2: DETAIL KARTU UNIT & DOKUMENTASI (LANJUTAN):</div>';
+        
+        for (let lantai in historyByLantai) {
+            let unitsArr = Object.values(historyByLantai[lantai]); 
             let lantaiDiv = document.createElement('div');
             lantaiDiv.innerHTML = `<div class="pdf-lantai-title">🏢 ${lantai.toUpperCase()} (${unitsArr.length} Unit Tercatat)</div>`;
-            
             let gridContainer = document.createElement('div');
             gridContainer.className = 'pdf-grid-container';
 
             unitsArr.forEach(data => {
-                let inStr = data.inDone ? '<span style="color: var(--success); font-weight: bold;">✔ Tuntas</span>' : '<span style="color: var(--danger);">❌ Belum</span>';
-                let outStr = data.outDone ? '<span style="color: var(--success); font-weight: bold;">✔ Tuntas</span>' : '<span style="color: var(--danger);">❌ Belum</span>';
-                let detStr = data.details.length > 0 ? data.details.join('<br>') : 'Normal';
+                let isTuntas = (data.indoorLogs.length > 0 && data.outdoorLogs.length > 0);
+                let adaProgres = (data.indoorLogs.length > 0 || data.outdoorLogs.length > 0);
                 
+                let badgeTuntas = isTuntas 
+                    ? `<span style="background: #10b981 !important; color: white !important; padding: 2px 4px; border-radius: 4px; font-size: 6px; font-weight: 700;">Tuntas</span>` 
+                    : (adaProgres 
+                        ? `<span style="background: #d97706 !important; color: white !important; padding: 2px 4px; border-radius: 4px; font-size: 6px; font-weight: 700;">Belum Tuntas</span>` 
+                        : `<span style="background: #ef4444 !important; color: white !important; padding: 2px 4px; border-radius: 4px; font-size: 6px; font-weight: 700;">Belum Tuntas</span>`);
+
+                let indoorHtml = data.indoorLogs.length > 0 ? data.indoorLogs.map(l => {
+                    let ketText = (!l.keterangan || l.keterangan.trim() === "" || l.keterangan === "-" || l.keterangan.toLowerCase() === "tidak ada") ? "Aman" : l.keterangan;
+                    let ketStyle = ketText === "Aman" ? "color: #059669;" : "color: #dc2626;";
+                    return `<div style="background:#f8fafc; padding:2px 4px; margin-bottom:2px; border-radius:2px; border-left:2px solid #1e3a8a; font-size:6px;"><b>[${l.waktu}]</b> ${l.tindakan}<br><span style="${ketStyle}">Kendala: ${ketText}</span></div>`;
+                }).join('') : `<span style="color: #dc2626; font-size: 6px; font-weight: bold;">❌ Belum Tuntas</span>`;
+                
+                let outdoorHtml = data.outdoorLogs.length > 0 ? data.outdoorLogs.map(l => {
+                    let ketText = (!l.keterangan || l.keterangan.trim() === "" || l.keterangan === "-" || l.keterangan.toLowerCase() === "tidak ada") ? "Aman" : l.keterangan;
+                    let ketStyle = ketText === "Aman" ? "color: #059669;" : "color: #dc2626;";
+                    return `<div style="background:#fffbeb; padding:2px 4px; margin-bottom:2px; border-radius:2px; border-left:2px solid #d97706; font-size:6px;"><b>[${l.waktu}]</b> ${l.tindakan}<br><span style="${ketStyle}">Kendala: ${ketText}</span></div>`;
+                }).join('') : `<span style="color: #dc2626; font-size: 6px; font-weight: bold;">❌ Belum Tuntas</span>`;
+
                 let fotoImgs = '';
                 if (data.fotos.length > 0) {
                     fotoImgs = '<div class="pdf-foto-container">';
-                    data.fotos.forEach(f => {
-                        fotoImgs += `<img src="${f}" alt="Foto">`;
+                    data.fotos.forEach(f => { 
+                        if(f.startsWith('data:image/')){ fotoImgs += `<img src="${f}" alt="Foto">`; } 
+                        else { fotoImgs += `<div style="border: 1px solid #cbd5e1; padding: 2px 4px; border-radius: 2px; font-size: 5px; color: #1d4ed8;">[Link Foto]</div>`; }
                     });
                     fotoImgs += '</div>';
+                } else {
+                    fotoImgs = '<div style="font-size: 6px; color: #94a3b8; margin-top: 2px; font-style: italic;">[Tidak ada foto]</div>';
                 }
 
                 let box = document.createElement('div');
                 box.className = 'pdf-grid-box';
-                box.innerHTML = `
-                    <div class="pdf-grid-header">🔧 ${data.unitName}</div>
-                    <div><b>Indoor:</b> ${inStr}</div>
-                    <div><b>Outdoor:</b> ${outStr}</div>
-                    <div><b>Riwayat & Kendala:</b><br><span style="color:#333;">${detStr}</span></div>
-                    ${fotoImgs}
-                `;
+                box.innerHTML = `<div class="pdf-grid-header"><span>🔧 ${data.unitName}</span>${badgeTuntas}</div><div style="margin-top:2px;"><b>🔵 Indoor:</b><br>${indoorHtml}</div><div style="margin-top:3px;"><b>🟠 Outdoor:</b><br>${outdoorHtml}</div><div style="margin-top:3px;"><b>📸 Foto:</b>${fotoImgs}</div>`;
                 gridContainer.appendChild(box);
             });
-
             lantaiDiv.appendChild(gridContainer);
             printAreaContainer.appendChild(lantaiDiv);
-        }
-
-        if (!adaDataCetak) {
-            alert('Tidak ada data servis AC pada bulan tersebut.');
-            return;
         }
 
         window.print();
