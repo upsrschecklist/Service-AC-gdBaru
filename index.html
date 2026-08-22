@@ -501,7 +501,6 @@
         return '';
     }
 
-    // FUNGSI BARU: Munculkan Keterangan Khusus di setiap ATEM
     function toggleCatatanKhusus(checkbox, inputId) {
         const inputField = document.getElementById(inputId);
         if (checkbox.checked) {
@@ -510,7 +509,7 @@
         } else {
             inputField.style.display = "none";
             inputField.removeAttribute("required");
-            inputField.value = ""; // Kosongkan kalau tidak jadi dicentang
+            inputField.value = ""; 
         }
     }
 
@@ -565,8 +564,9 @@
         "Rooftop": ["Rumah lift (SPILT 1.5PK)"]
     };
 
-    let totalSemuaKomponen = 0;
-    for (let lnt in masterAcGedungBaru) { totalSemuaKomponen += (masterAcGedungBaru[lnt].length * 2); }
+    // MENGUBAH PERHITUNGAN TARGET MENJADI BERDASARKAN TOTAL "UNIT" BUKAN KOMPONEN
+    let totalSemuaUnit = 0;
+    for (let lnt in masterAcGedungBaru) { totalSemuaUnit += masterAcGedungBaru[lnt].length; }
 
     document.getElementById('tanggal').valueAsDate = new Date();
     const now = new Date();
@@ -837,17 +837,7 @@
         let dataBulanIni = globalData.filter(item => isSatuBulan(item.tanggal, selectedBulan));
         dataBulanIni.sort((a, b) => new Date(a.tanggal) - new Date(b.tanggal));
         
-        let komponenTuntasBulanIni = 0;
-        dataBulanIni.forEach(item => {
-            let listU = item.unitAc ? item.unitAc.split(', ') : []; let jmlUnit = listU.length || 1; 
-            if(item.itemIndoor && item.itemIndoor !== "Tidak ada") komponenTuntasBulanIni += (1 * jmlUnit);
-            if(item.itemOutdoor && item.itemOutdoor !== "Tidak ada") komponenTuntasBulanIni += (1 * jmlUnit);
-        });
-
-        let persentase = Math.round((komponenTuntasBulanIni / totalSemuaKomponen) * 100);
-        if(persentase > 100) persentase = 100;
-        document.getElementById('targetStatusText').innerHTML = (komponenTuntasBulanIni >= totalSemuaKomponen) ? `<span style="color: var(--success);">✨ TERCAPAI 100% (${komponenTuntasBulanIni} / ${totalSemuaKomponen})</span>` : `<span style="color: #d97706;">🔄 BERPROSES: ${komponenTuntasBulanIni} dari ${totalSemuaKomponen} (${persentase}%)</span>`;
-
+        // PEMETAAN DATA UNTUK REKAP & PERHITUNGAN TARGET PER UNIT
         let statusMapRekap = {};
         dataBulanIni.forEach(item => {
             if (item.unitAc) {
@@ -859,6 +849,21 @@
                 });
             }
         });
+
+        // PERHITUNGAN TARGET BERDASARKAN TOTAL UNIT (BUKAN KOMPONEN)
+        let progressUnit = 0;
+        for (let u in statusMapRekap) {
+            // Memberikan nilai 0.5 jika hanya salah satu yang selesai, 1 jika keduanya selesai
+            if (statusMapRekap[u].indoor) progressUnit += 0.5;
+            if (statusMapRekap[u].outdoor) progressUnit += 0.5;
+        }
+
+        let persentase = Math.round((progressUnit / totalSemuaUnit) * 100);
+        if(persentase > 100) persentase = 100;
+        
+        document.getElementById('targetStatusText').innerHTML = (progressUnit >= totalSemuaUnit) 
+            ? `<span style="color: var(--success);">✨ TERCAPAI 100% (${progressUnit} / ${totalSemuaUnit} Unit)</span>` 
+            : `<span style="color: #d97706;">🔄 BERPROSES: ${progressUnit} dari ${totalSemuaUnit} Unit (${persentase}%)</span>`;
 
         let idxRekap = 1;
         for (let lantai in masterAcGedungBaru) {
@@ -1045,7 +1050,6 @@
         let selectedUnits = []; document.querySelectorAll('input[name="unitAcPilih"]:checked').forEach((checkbox) => { selectedUnits.push(checkbox.value); });
         if(selectedUnits.length === 0) return alert('Pilih minimal 1 unit AC!');
         
-        // --- PROSES MENGAMBIL ITEM & CATATAN KHUSUS ---
         let indoorArr = []; 
         document.querySelectorAll('input[name="optIndoor"]:checked').forEach((cb) => { 
             let val = cb.value;
@@ -1085,7 +1089,6 @@
             .then(response => {
                 alert('Berhasil! Data Servis AC tersimpan.');
                 
-                // Reset Form & Sembunyikan Input Catatan Khusus Kembali
                 document.getElementById('formAc').reset(); 
                 document.getElementById('catatanIndoorTurun').style.display = "none";
                 document.getElementById('catatanIndoorError').style.display = "none";
@@ -1114,18 +1117,6 @@
         const [tahun, bulan] = filterBulan.split('-');
         const namaBulan = new Date(tahun, bulan - 1).toLocaleString('id-ID', { month: 'long', year: 'numeric' });
         document.getElementById('printSubtitle').innerText = `RS HERMINA SOLO | Periode Bulan: ${namaBulan}`;
-
-        let komponenTuntasBulanIni = 0;
-        dataBulanIni.forEach(item => {
-            let listU = item.unitAc ? item.unitAc.split(', ') : []; let jmlUnit = listU.length || 1; 
-            if(item.itemIndoor && item.itemIndoor !== "Tidak ada") komponenTuntasBulanIni += (1 * jmlUnit);
-            if(item.itemOutdoor && item.itemOutdoor !== "Tidak ada") komponenTuntasBulanIni += (1 * jmlUnit);
-        });
-        let persentase = Math.round((komponenTuntasBulanIni / totalSemuaKomponen) * 100);
-        if(persentase > 100) persentase = 100;
-
-        let summaryContainer = document.getElementById('printSummaryContainer');
-        summaryContainer.innerHTML = `<div class="pdf-summary-box">🎯 PENCAPAIAN TARGET BULANAN KESELURUHAN: ${komponenTuntasBulanIni} dari ${totalSemuaKomponen} Pengerjaan (${persentase}%)</div>`;
 
         let statusMapRekap = {};
         let historyByLantai = {};
@@ -1161,6 +1152,19 @@
                 }
             });
         });
+
+        // PERHITUNGAN TARGET PRINT PDF BERDASARKAN UNIT
+        let progressUnit = 0;
+        for (let u in statusMapRekap) {
+            if (statusMapRekap[u].indoor) progressUnit += 0.5;
+            if (statusMapRekap[u].outdoor) progressUnit += 0.5;
+        }
+
+        let persentase = Math.round((progressUnit / totalSemuaUnit) * 100);
+        if(persentase > 100) persentase = 100;
+
+        let summaryContainer = document.getElementById('printSummaryContainer');
+        summaryContainer.innerHTML = `<div class="pdf-summary-box">🎯 PENCAPAIAN TARGET BULANAN KESELURUHAN: ${progressUnit} dari ${totalSemuaUnit} Unit (${persentase}%)</div>`;
 
         const printAreaContainer = document.getElementById('printContentArea');
         printAreaContainer.innerHTML = '';
