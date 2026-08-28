@@ -4,118 +4,151 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Servis & Pemeliharaan AC Gedung Baru | RS Hermina Solo</title>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
             --primary: #1e3a8a; 
-            --primary-hover: #172554;
+            --primary-hover: #1e40af;
+            --primary-light: #eff6ff;
             --accent: #d97706; 
-            --bg-color: #f1f5f9;
+            --accent-light: #fffbeb;
+            --bg-color: #f8fafc;
             --card-bg: #ffffff;
-            --text-main: #1e293b;
+            --text-main: #0f172a;
             --text-muted: #64748b;
             --border-color: #e2e8f0;
             --danger: #ef4444;
+            --danger-bg: #fef2f2;
             --success: #10b981;
-            --shadow-premium: 0 20px 40px -10px rgba(30, 58, 138, 0.08), 0 8px 16px -8px rgba(0, 0, 0, 0.05);
+            --success-bg: #f0fdf4;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.05);
+            --shadow-premium: 0 20px 30px -10px rgba(30, 58, 138, 0.08), 0 8px 16px -8px rgba(0, 0, 0, 0.04);
+            --radius-lg: 16px;
+            --radius-md: 10px;
+            --radius-sm: 8px;
         }
+
+        * { box-sizing: border-box; }
 
         body { 
             font-family: 'Plus Jakarta Sans', sans-serif; 
             background-color: var(--bg-color); 
             margin: 0; 
-            padding: 20px 12px; 
+            padding: 24px 12px; 
             color: var(--text-main); 
             line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
         }
 
         .container { 
-            max-width: 760px; 
+            max-width: 800px; 
             margin: auto; 
             background: var(--card-bg); 
-            padding: 20px 16px; 
-            border-radius: 16px; 
+            padding: 28px 20px; 
+            border-radius: var(--radius-lg); 
             box-shadow: var(--shadow-premium); 
-            border: 1px solid rgba(255,255,255,0.8);
+            border: 1px solid rgba(255,255,255,0.9);
         }
 
-        .header-brand { text-align: center; margin-bottom: 20px; }
-        .header-brand h4 { font-size: 12px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--accent); margin: 0 0 4px 0; font-weight: 700; }
-        h2 { text-align: center; color: var(--primary); margin: 0 0 12px 0; font-size: 22px; font-weight: 800; letter-spacing: -0.5px; }
+        .header-brand { text-align: center; margin-bottom: 24px; }
+        .header-brand h4 { 
+            font-size: 11px; 
+            text-transform: uppercase; 
+            letter-spacing: 2px; 
+            color: var(--accent); 
+            margin: 0 0 6px 0; 
+            font-weight: 800; 
+        }
+        h2 { 
+            text-align: center; 
+            color: var(--primary); 
+            margin: 0 0 16px 0; 
+            font-size: 22px; 
+            font-weight: 800; 
+            letter-spacing: -0.5px; 
+        }
 
         .status-koneksi { 
             text-align: center; 
             font-size: 12px; 
             margin-bottom: 20px; 
             color: var(--success); 
-            font-weight: 600;
-            background: #f0fdf4;
-            padding: 8px 12px;
+            font-weight: 700;
+            background: var(--success-bg);
+            padding: 10px 16px;
             border-radius: 9999px;
             display: inline-block;
             width: 100%;
-            box-sizing: border-box;
             border: 1px solid #bbf7d0;
+            box-shadow: var(--shadow-sm);
         }
 
         .tab-nav {
             display: flex;
-            background: #f8fafc;
-            padding: 4px;
-            border-radius: 12px;
-            margin-bottom: 20px;
+            background: #f1f5f9;
+            padding: 5px;
+            border-radius: 14px;
+            margin-bottom: 24px;
             border: 1px solid var(--border-color);
-            gap: 4px;
+            gap: 6px;
         }
 
         .tab-btn {
             flex: 1;
-            padding: 10px 8px;
+            padding: 12px 8px;
             background: transparent;
             border: none;
             color: var(--text-muted);
-            font-weight: 600;
-            font-size: 12px;
-            border-radius: 8px;
+            font-weight: 700;
+            font-size: 12.5px;
+            border-radius: 10px;
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: all 0.2s ease;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 4px;
+            gap: 6px;
         }
 
+        .tab-btn:hover { color: var(--primary); }
+
         .tab-btn.active {
-            background: white;
+            background: var(--card-bg);
             color: var(--primary);
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.06);
         }
 
         .tab-content { display: none; }
         .tab-content.active { display: block; }
 
-        .form-group { margin-bottom: 16px; }
-        label { font-weight: 600; display: block; margin-bottom: 6px; font-size: 12px; color: #334155; }
+        .form-group { margin-bottom: 18px; }
+        label { font-weight: 700; display: block; margin-bottom: 8px; font-size: 12px; color: #334155; }
 
         input[type="text"], input[type="date"], input[type="time"], input[type="month"], select, textarea { 
             width: 100%; 
-            padding: 10px 12px; 
+            padding: 11px 14px; 
             border: 1.5px solid var(--border-color); 
-            border-radius: 10px; 
-            box-sizing: border-box; 
+            border-radius: var(--radius-md); 
             font-size: 13px; 
             font-family: inherit;
             background: #f8fafc;
             color: var(--text-main);
+            transition: all 0.2s;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
         }
         
-        /* CSS Tambahan untuk Input Catatan per Item */
         .catatan-khusus-container { display: flex; flex-direction: column; gap: 4px; }
         .input-catatan-khusus {
             display: none; width: 100%; padding: 8px 12px;
-            border: 1.5px dashed var(--danger) !important; border-radius: 8px;
-            font-size: 12px !important; background: #fff5f5 !important; color: #991b1b !important;
-            box-sizing: border-box; margin-bottom: 4px; margin-top: -4px;
+            border: 1.5px dashed var(--danger) !important; border-radius: var(--radius-sm);
+            font-size: 12px !important; background: var(--danger-bg) !important; color: #991b1b !important;
+            margin-bottom: 4px; margin-top: -2px;
         }
         .input-catatan-khusus:focus { outline: none; border-color: var(--danger) !important; background: #fff !important; }
         .input-catatan-khusus::placeholder { color: #f87171; font-style: italic; }
@@ -123,69 +156,102 @@
         .row-group { display: flex; gap: 12px; }
         .row-group > div { flex: 1; }
 
-        .photo-options { display: flex; gap: 8px; margin-bottom: 6px; }
+        .photo-options { display: flex; gap: 10px; margin-bottom: 6px; }
         .btn-photo-opt {
-            flex: 1; padding: 10px; background: #fff; color: var(--primary);
-            border: 1.5px solid var(--primary); border-radius: 8px;
-            font-size: 12px; font-weight: 600; cursor: pointer; text-align: center;
+            flex: 1; padding: 11px; background: var(--primary-light); color: var(--primary);
+            border: 1.5px solid var(--primary); border-radius: var(--radius-md);
+            font-size: 12px; font-weight: 700; cursor: pointer; text-align: center;
+            transition: all 0.2s;
         }
+        .btn-photo-opt:hover { background: var(--primary); color: white; }
 
-        .file-info { font-size: 11px; color: var(--text-muted); font-style: italic; margin-top: 4px; }
+        .file-info { font-size: 11px; color: var(--text-muted); font-style: italic; margin-top: 6px; font-weight: 500; }
 
         .target-box { 
-            background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); 
-            border: 1px solid #bbf7d0; padding: 16px; border-radius: 12px; 
+            background: linear-gradient(135deg, #f0fdf4 0%, #e0f2fe 100%); 
+            border: 1px solid #bbf7d0; padding: 18px; border-radius: var(--radius-md); 
             margin-bottom: 20px; text-align: center; 
+            box-shadow: var(--shadow-sm);
         }
-        .target-box h4 { margin: 0 0 4px 0; color: var(--primary); font-size: 13px; text-transform: uppercase; }
-        .target-status { font-size: 15px; font-weight: 800; color: #065f46; }
+        .target-box h4 { margin: 0 0 6px 0; color: var(--primary); font-size: 12px; letter-spacing: 1px; text-transform: uppercase; font-weight: 800; }
+        .target-status { font-size: 15px; font-weight: 800; color: #065f46; margin-bottom: 10px; }
+
+        .progress-bar-bg { background: #cbd5e1; height: 8px; border-radius: 9999px; overflow: hidden; max-width: 100%; }
+        .progress-bar-fill { background: linear-gradient(90deg, #10b981 0%, #059669 100%); height: 100%; width: 0%; transition: width 0.5s ease; }
+
+        /* Quick Tools & Filter Bar */
+        .ac-filter-bar {
+            display: flex; gap: 8px; margin-bottom: 8px; align-items: center;
+        }
+        .ac-filter-bar input {
+            padding: 8px 12px; font-size: 12px; border-radius: 8px; border: 1.5px solid var(--border-color); background: #fff;
+        }
+        .btn-quick-select {
+            padding: 8px 12px; font-size: 11px; border-radius: 8px; border: 1px solid var(--border-color);
+            background: #fff; font-weight: 700; color: var(--text-main); cursor: pointer; white-space: nowrap; transition: all 0.2s;
+        }
+        .btn-quick-select:hover { background: var(--primary-light); color: var(--primary); }
 
         .ac-selection-box { 
-            background: #fff; padding: 12px; border-radius: 10px; 
+            background: #fff; padding: 10px; border-radius: var(--radius-md); 
             border: 1.5px solid var(--border-color); margin-bottom: 10px; 
-            max-height: 220px; overflow-y: auto; 
+            max-height: 240px; overflow-y: auto; 
         }
         
         .scrollable-history { max-height: 600px; overflow-y: auto; padding-right: 4px; }
 
-        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-track { background: #f1f5f9; }
         ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
 
-        .ac-item-row { display: flex; align-items: center; justify-content: space-between; background: #f8fafc; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-color); margin-bottom: 6px; }
-        .ac-label { font-weight: 600; color: var(--text-main); font-size: 13px; display: flex; align-items: center; gap: 8px; cursor: pointer; flex: 1; }
-        
-        .badge-status { font-size: 10px; padding: 4px 8px; border-radius: 9999px; font-weight: 700; }
-        .badge-belum { background: #fef2f2; color: var(--danger); border: 1px solid #fecaca; }
-        .badge-sisa { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
-        .badge-clear { background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
+        .ac-item-row { display: flex; align-items: center; justify-content: space-between; background: #f8fafc; padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); margin-bottom: 6px; transition: all 0.15s; }
+        .ac-item-row:hover { background: #f1f5f9; border-color: #cbd5e1; }
+        .ac-label { font-weight: 600; color: var(--text-main); font-size: 12.5px; display: flex; align-items: center; gap: 8px; cursor: pointer; flex: 1; }
+        .ac-label input[type="checkbox"] { width: 16px; height: 16px; cursor: pointer; accent-color: var(--primary); }
 
-        .reopen-box { background: #fffbeb; border: 1px solid #fde68a; padding: 10px 12px; border-radius: 8px; margin-bottom: 16px; font-size: 12px; color: #92400e; display: flex; align-items: center; gap: 8px; font-weight: 600; }
+        .badge-status { font-size: 10px; padding: 4px 8px; border-radius: 9999px; font-weight: 700; letter-spacing: 0.2px; }
+        .badge-belum { background: var(--danger-bg); color: var(--danger); border: 1px solid #fecaca; }
+        .badge-sisa { background: var(--accent-light); color: #92400e; border: 1px solid #fde68a; }
+        .badge-clear { background: var(--success-bg); color: #065f46; border: 1px solid #a7f3d0; }
 
-        .servis-section { background: #fff; padding: 14px; border-radius: 12px; border: 1px solid var(--border-color); margin-bottom: 16px; }
-        .servis-section h4 { margin: 0 0 10px 0; color: var(--primary); font-size: 13px; border-bottom: 1px solid var(--border-color); padding-bottom: 6px; font-weight: 700; }
+        .reopen-box { 
+            background: #fffbeb; border: 1px solid #fde68a; padding: 10px 14px; 
+            border-radius: var(--radius-md); margin-bottom: 16px; font-size: 12px; 
+            color: #92400e; display: flex; align-items: center; gap: 10px; font-weight: 600; cursor: pointer;
+        }
+        .reopen-box input { accent-color: var(--accent); width: 16px; height: 16px; }
+
+        .servis-section { background: #fff; padding: 16px; border-radius: var(--radius-md); border: 1px solid var(--border-color); margin-bottom: 16px; box-shadow: var(--shadow-sm); }
+        .servis-section h4 { margin: 0 0 12px 0; color: var(--primary); font-size: 13px; border-bottom: 1px solid var(--border-color); padding-bottom: 8px; font-weight: 800; }
         .check-grid { display: grid; grid-template-columns: 1fr; gap: 8px; font-size: 12px; }
-        .check-item { display: flex; align-items: center; gap: 8px; cursor: pointer; font-weight: 600; background: #f8fafc; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--border-color); color: #475569; }
+        .check-item { display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 600; background: #f8fafc; padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border-color); color: #334155; transition: all 0.2s; }
+        .check-item:hover { background: #f1f5f9; }
+        .check-item input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--primary); }
 
         #btnSubmit { 
-            width: 100%; padding: 12px; 
+            width: 100%; padding: 14px; 
             background: linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%); 
-            color: white; border: none; border-radius: 10px; font-size: 14px; 
-            cursor: pointer; font-weight: 700; margin-top: 12px; 
+            color: white; border: none; border-radius: var(--radius-md); font-size: 14px; 
+            cursor: pointer; font-weight: 800; margin-top: 12px; 
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25); transition: transform 0.15s, box-shadow 0.15s;
         }
+        #btnSubmit:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(30, 58, 138, 0.35); }
+        #btnSubmit:active { transform: translateY(0); }
 
-        .action-box { background: #f8fafc; padding: 16px; border-radius: 12px; margin-bottom: 20px; border: 1px solid var(--border-color); }
+        .action-box { background: #f8fafc; padding: 16px; border-radius: var(--radius-md); margin-bottom: 20px; border: 1px solid var(--border-color); }
         .btn-pdf { 
             background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%); 
-            margin-top: 10px; border: none; color: white; padding: 10px; 
-            border-radius: 8px; font-weight: 600; width: 100%; cursor: pointer; font-size: 12px;
+            margin-top: 10px; border: none; color: white; padding: 12px; 
+            border-radius: var(--radius-md); font-weight: 700; width: 100%; cursor: pointer; font-size: 12px;
+            box-shadow: 0 4px 10px rgba(220, 38, 38, 0.2); transition: all 0.2s;
         }
+        .btn-pdf:hover { opacity: 0.95; transform: translateY(-1px); }
 
         .lantai-group-header { 
             background: linear-gradient(90deg, var(--primary) 0%, var(--primary-hover) 100%); 
             color: white; 
-            padding: 10px 14px; 
-            border-radius: 10px; 
+            padding: 12px 16px; 
+            border-radius: var(--radius-md); 
             font-weight: 700; 
             margin-top: 12px; 
             margin-bottom: 8px; 
@@ -194,24 +260,25 @@
             justify-content: space-between; 
             align-items: center; 
             cursor: pointer;
+            box-shadow: var(--shadow-sm);
         }
-        .toggle-btn-badge { background: rgba(255,255,255,0.2); padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 600; }
+        .toggle-btn-badge { background: rgba(255,255,255,0.2); padding: 3px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; }
         .lantai-content-collapsible { display: none; }
 
         .history-card { 
             border: 1px solid var(--border-color); 
-            padding: 10px 12px; 
-            border-radius: 12px; 
-            margin-bottom: 8px; 
+            padding: 12px 14px; 
+            border-radius: var(--radius-md); 
+            margin-bottom: 10px; 
             background: #fff; 
-            box-shadow: 0 2px 4px rgba(0,0,0,0.02); 
+            box-shadow: var(--shadow-sm); 
         }
         
         .history-header { 
-            font-weight: 700; 
+            font-weight: 800; 
             border-bottom: 1px solid var(--border-color); 
-            padding-bottom: 6px; 
-            margin-bottom: 8px; 
+            padding-bottom: 8px; 
+            margin-bottom: 10px; 
             color: var(--primary); 
             font-size: 13px; 
             display: flex; 
@@ -219,35 +286,36 @@
             align-items: center;
         }
         
-        .log-section { margin-bottom: 6px; font-size: 11px; line-height: 1.4; color: #334155; }
-        .loading-text { text-align: center; color: var(--text-muted); font-style: italic; padding: 16px; font-size: 12px; }
+        .log-section { margin-bottom: 8px; font-size: 11.5px; line-height: 1.4; color: #334155; }
+        .loading-text { text-align: center; color: var(--text-muted); font-style: italic; padding: 20px; font-size: 12px; font-weight: 500; }
 
         .section-divider-title {
-            color: var(--primary); margin-top: 24px; margin-bottom: 10px; font-size: 15px; 
-            font-weight: 800; border-bottom: 2px dashed var(--border-color); padding-bottom: 6px;
-            display: flex; align-items: center; gap: 6px;
+            color: var(--primary); margin-top: 28px; margin-bottom: 12px; font-size: 14px; 
+            font-weight: 800; border-bottom: 2px dashed var(--border-color); padding-bottom: 8px;
+            display: flex; align-items: center; gap: 8px;
         }
         
-        /* CSS Modal (Pop-up Gambar) */
+        /* Modal Pop-up Preview Gambar */
         .modal-overlay {
-            display: none; position: fixed; z-index: 9999; padding-top: 60px;
+            display: none; position: fixed; z-index: 9999; padding-top: 50px;
             left: 0; top: 0; width: 100%; height: 100%; overflow: auto;
-            background-color: rgba(0,0,0,0.85); backdrop-filter: blur(3px);
+            background-color: rgba(15, 23, 42, 0.85); backdrop-filter: blur(4px);
         }
         .modal-content-img {
-            margin: auto; display: block; max-width: 90%; max-height: 80vh;
-            border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.5); object-fit: contain;
+            margin: auto; display: block; max-width: 90%; max-height: 82vh;
+            border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.5); object-fit: contain;
         }
         .modal-close-btn {
-            position: absolute; top: 15px; right: 20px; color: #fff; font-size: 30px;
-            font-weight: bold; cursor: pointer; background: rgba(0,0,0,0.5);
+            position: absolute; top: 20px; right: 24px; color: #fff; font-size: 28px;
+            font-weight: bold; cursor: pointer; background: rgba(255,255,255,0.2);
             width: 40px; height: 40px; border-radius: 50%; display: flex; 
-            align-items: center; justify-content: center; line-height: 1;
+            align-items: center; justify-content: center; line-height: 1; transition: all 0.2s;
         }
+        .modal-close-btn:hover { background: rgba(255,255,255,0.4); }
 
         #printArea { display: none; }
         
-        /* PENGATURAN PDF / PRINT YANG DIPERBARUI - SANGAT KOMPAK & BERWARNA */
+        /* PRINT / PDF STYLES */
         @media print {
             body { background: white; padding: 0; margin: 0; }
             .container { display: none; }
@@ -323,14 +391,24 @@
             </div>
 
             <div class="form-group">
-                <label>Pilih Unit AC yang Diservis:</label>
+                <label style="display:flex; justify-content:space-between; align-items:center;">
+                    <span>Pilih Unit AC yang Diservis:</span>
+                    <span id="selectedCountBadge" style="font-size:11px; color:var(--primary); font-weight:700;">0 Unit Terpilih</span>
+                </label>
+                
+                <div class="ac-filter-bar">
+                    <input type="text" id="searchAcInput" placeholder="🔍 Cari nama unit AC..." onkeyup="filterAcList()">
+                    <button type="button" class="btn-quick-select" onclick="toggleSelectAllAC(true)">Pilih Semua</button>
+                    <button type="button" class="btn-quick-select" onclick="toggleSelectAllAC(false)">Reset</button>
+                </div>
+
                 <div class="ac-selection-box" id="listUnitAcContainer">
                     <p class="loading-text">Memuat daftar unit...</p>
                 </div>
                 
                 <label class="reopen-box">
                     <input type="checkbox" id="chkReopen" onchange="renderDaftarAcLantai()"> 
-                    ⚠️ Tampilkan kembali AC yang sudah Clear (Untuk Servis Ulang / Susulan)
+                    <span>⚠️ Tampilkan kembali AC yang sudah Clear (Untuk Servis Ulang / Susulan)</span>
                 </label>
             </div>
 
@@ -369,7 +447,6 @@
                 </div>
             </div>
 
-            <!-- CATATAN UMUM SEKARANG HANYA OPSIONAL -->
             <div class="form-group">
                 <label>Catatan Umum <small style="color: var(--text-muted); font-weight: normal;">(Opsional)</small></label>
                 <textarea id="keterangan" rows="2" placeholder="Tuliskan catatan umum atau kendala tambahan jika ada..."></textarea>
@@ -403,6 +480,9 @@
         <div class="target-box" id="targetBoxContainer">
             <h4>🎯 Status Target Servis Bulanan</h4>
             <div class="target-status" id="targetStatusText">Menghitung target...</div>
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="targetProgressBar"></div>
+            </div>
         </div>
 
         <div class="section-divider-title">
@@ -429,11 +509,10 @@
     <!-- TAB 3: PENCARIAN DATA PER UNIT -->
     <div id="tabCariUnit" class="tab-content">
         <div class="action-box">
-            <h4 style="margin-top: 0; color: var(--primary); font-size: 14px; font-weight: 800; border-bottom: 1px solid var(--border-color); padding-bottom: 6px;">🔎 Lacak Riwayat Spesifik per Unit AC</h4>
+            <h4 style="margin-top: 0; color: var(--primary); font-size: 14px; font-weight: 800; border-bottom: 1px solid var(--border-color); padding-bottom: 8px;">🔎 Lacak Riwayat Spesifik per Unit AC</h4>
             
-            <!-- CONTAINER BARU: DAFTAR AC SERING BERMASALAH -->
             <div id="topProblematicAcContainer" style="margin-top: 14px; margin-bottom: 16px;">
-                <!-- Akan diisi otomatis oleh JavaScript -->
+                <!-- Diisi via JS -->
             </div>
             
             <div class="row-group" style="margin-top: 10px;">
@@ -464,7 +543,7 @@
 
 </div>
 
-<!-- Modal Pop-Up untuk Preview Gambar -->
+<!-- Modal Pop-Up Preview Gambar -->
 <div id="imageModal" class="modal-overlay" onclick="closeImageModal()">
     <span class="modal-close-btn" onclick="closeImageModal()">&times;</span>
     <img class="modal-content-img" id="modalImgSrc" onclick="event.stopPropagation()">
@@ -479,24 +558,23 @@
 </div>
 
 <script>
-    // === FITUR ANTI-ERROR GAMBAR ===
     function handleImageError(imgElement, originalUrl) {
-        imgElement.outerHTML = `<a href="${originalUrl}" target="_blank" style="background: #e0f2fe; color: #0369a1; padding: 6px 12px; border-radius: 6px; font-size: 11px; text-decoration: none; font-weight: bold; border: 1px solid #bae6fd; display: inline-flex; align-items: center; gap: 4px;">🔗 Buka Link</a>`;
+        imgElement.outerHTML = `<a href="${originalUrl}" target="_blank" style="background: #e0f2fe; color: #0369a1; padding: 6px 12px; border-radius: 6px; font-size: 11px; text-decoration: none; font-weight: bold; border: 1px solid #bae6fd; display: inline-flex; align-items: center; gap: 4px;">🔗 Buka Link Foto</a>`;
     }
 
     function generateFotoElement(fotoStr) {
         if (!fotoStr) return '';
-        let styleImg = "width:55px; height:55px; border-radius:6px; object-fit:cover; cursor:pointer; border:1px solid #e2e8f0; transition: transform 0.2s;";
+        let styleImg = "width:58px; height:58px; border-radius:8px; object-fit:cover; cursor:pointer; border:1.5px solid #e2e8f0; transition: transform 0.2s;";
         
         if (fotoStr.startsWith('data:image/')) {
-            return `<img src="${fotoStr}" alt="Bukti" onclick="openImageModal(this.src)" style="${styleImg}" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">`;
+            return `<img src="${fotoStr}" alt="Bukti" onclick="openImageModal(this.src)" style="${styleImg}" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'">`;
         } else if (fotoStr.startsWith('http')) {
             let imgSrc = fotoStr;
             let driveIdMatch = fotoStr.match(/[-\w]{25,}/);
             if (fotoStr.includes('drive.google.com') && driveIdMatch) {
                 imgSrc = `https://drive.google.com/thumbnail?id=${driveIdMatch[0]}&sz=w800`;
             }
-            return `<img src="${imgSrc}" alt="Bukti" onclick="openImageModal(this.src)" onerror="handleImageError(this, '${fotoStr}')" style="${styleImg}" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">`;
+            return `<img src="${imgSrc}" alt="Bukti" onclick="openImageModal(this.src)" onerror="handleImageError(this, '${fotoStr}')" style="${styleImg}" onmouseover="this.style.transform='scale(1.06)'" onmouseout="this.style.transform='scale(1)'">`;
         }
         return '';
     }
@@ -564,7 +642,6 @@
         "Rooftop": ["Rumah lift (SPILT 1.5PK)"]
     };
 
-    // MENGUBAH PERHITUNGAN TARGET MENJADI BERDASARKAN TOTAL "UNIT" BUKAN KOMPONEN
     let totalSemuaUnit = 0;
     for (let lnt in masterAcGedungBaru) { totalSemuaUnit += masterAcGedungBaru[lnt].length; }
 
@@ -675,6 +752,37 @@
             });
     }
 
+    /* FILTUR CEPAT AC DI FORM INPUT */
+    function filterAcList() {
+        let input = document.getElementById("searchAcInput").value.toLowerCase();
+        let items = document.querySelectorAll(".ac-item-row");
+        items.forEach(item => {
+            let label = item.querySelector(".ac-label").innerText.toLowerCase();
+            if (label.includes(input)) {
+                item.style.display = "flex";
+            } else {
+                item.style.display = "none";
+            }
+        });
+    }
+
+    function toggleSelectAllAC(checkState) {
+        let items = document.querySelectorAll('.ac-item-row');
+        items.forEach(item => {
+            if (item.style.display !== "none") {
+                let cb = item.querySelector('input[type="checkbox"]');
+                if (cb) cb.checked = checkState;
+            }
+        });
+        updateSelectedCount();
+        cekKewajibanFoto();
+    }
+
+    function updateSelectedCount() {
+        let count = document.querySelectorAll('input[name="unitAcPilih"]:checked').length;
+        document.getElementById('selectedCountBadge').innerText = `${count} Unit Terpilih`;
+    }
+
     function renderTopProblematicAc() {
         const container = document.getElementById('topProblematicAcContainer');
         if (!globalData || globalData.length === 0) {
@@ -721,7 +829,7 @@
 
         let topIssues = sortedIssues.slice(0, 5);
 
-        let html = `<div style="background: #fef2f2; border: 1px solid #fecaca; padding: 12px; border-radius: 10px;">
+        let html = `<div style="background: #fef2f2; border: 1px solid #fca5a5; padding: 14px; border-radius: var(--radius-md);">
             <h5 style="margin: 0 0 10px 0; color: #991b1b; font-size: 12px; display: flex; align-items: center; justify-content: space-between;">
                 <span>⚠️ Top ${topIssues.length} AC Paling Sering Bermasalah</span>
                 <span style="font-size: 10px; font-weight: normal; font-style: italic;">(Klik unit untuk detail)</span>
@@ -731,10 +839,10 @@
         topIssues.forEach(item => {
             let shortDesc = item.lastIssue.length > 40 ? item.lastIssue.substring(0, 40) + '...' : item.lastIssue;
             
-            html += `<div class="problem-card-item" onclick="autoSelectProblemUnit('${item.lantai}', '${item.unitClean}')" style="background: #fff; padding: 8px 10px; border-radius: 8px; border: 1px solid #fca5a5; display: flex; justify-content: space-between; align-items: center;">
+            html += `<div class="problem-card-item" onclick="autoSelectProblemUnit('${item.lantai}', '${item.unitClean}')" style="background: #fff; padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid #fca5a5; display: flex; justify-content: space-between; align-items: center;">
                 <div style="flex: 1; padding-right: 8px;">
-                    <div style="font-size: 12px; font-weight: 700; color: #7f1d1d; margin-bottom: 2px;">🏢 ${item.lantai} — ${item.unitClean}</div>
-                    <div style="font-size: 10px; color: #991b1b; line-height: 1.2;">Catatan Terakhir: <i>${shortDesc}</i></div>
+                    <div style="font-size: 12.5px; font-weight: 800; color: #7f1d1d; margin-bottom: 2px;">🏢 ${item.lantai} — ${item.unitClean}</div>
+                    <div style="font-size: 11px; color: #991b1b; line-height: 1.2;">Catatan Terakhir: <i>${shortDesc}</i></div>
                 </div>
                 <div style="background: #fee2e2; color: #991b1b; padding: 4px 8px; border-radius: 6px; font-size: 12px; font-weight: 800; text-align: center; min-width: 35px;">
                     ${item.count}x<br><span style="font-size: 8px; font-weight: 700;">Masalah</span>
@@ -783,6 +891,7 @@
         const lantaiPilih = document.getElementById('pilihLantai').value;
         const container = document.getElementById('listUnitAcContainer');
         container.innerHTML = '';
+        document.getElementById('searchAcInput').value = '';
         const selectedBulanFilter = document.getElementById('filterBulan').value;
         const isReopenMode = document.getElementById('chkReopen').checked;
         let statusServisMap = {}; 
@@ -813,7 +922,8 @@
         });
 
         if (unitAktif.length === 0 && !isReopenMode) {
-            container.innerHTML = `<p style="color: var(--success); font-weight: bold; text-align: center; margin: 5px;">🎉 Semua unit AC di ${lantaiPilih} sudah tuntas 100%!</p>`;
+            container.innerHTML = `<p style="color: var(--success); font-weight: bold; text-align: center; margin: 10px;">🎉 Semua unit AC di ${lantaiPilih} sudah tuntas 100%!</p>`;
+            updateSelectedCount();
             cekKewajibanFoto(); return;
         }
 
@@ -823,8 +933,9 @@
             else if (!obj.status.indoor && obj.status.outdoor) { badgeText = "Sisa: Indoor"; badgeClass = "badge-sisa"; }
             else if (obj.status.indoor && obj.status.outdoor) { badgeText = "✔️ Clear"; badgeClass = "badge-clear"; }
 
-            container.innerHTML += `<div class="ac-item-row"><label class="ac-label"><input type="checkbox" name="unitAcPilih" value="${obj.nama}" onchange="cekKewajibanFoto()"> ${obj.nama}</label><span class="badge-status ${badgeClass}">${badgeText}</span></div>`;
+            container.innerHTML += `<div class="ac-item-row"><label class="ac-label"><input type="checkbox" name="unitAcPilih" value="${obj.nama}" onchange="updateSelectedCount(); cekKewajibanFoto();"> ${obj.nama}</label><span class="badge-status ${badgeClass}">${badgeText}</span></div>`;
         });
+        updateSelectedCount();
         cekKewajibanFoto();
     }
 
@@ -837,7 +948,6 @@
         let dataBulanIni = globalData.filter(item => isSatuBulan(item.tanggal, selectedBulan));
         dataBulanIni.sort((a, b) => new Date(a.tanggal) - new Date(b.tanggal));
         
-        // PEMETAAN DATA UNTUK REKAP & PERHITUNGAN TARGET PER UNIT
         let statusMapRekap = {};
         dataBulanIni.forEach(item => {
             if (item.unitAc) {
@@ -850,10 +960,8 @@
             }
         });
 
-        // PERHITUNGAN TARGET BERDASARKAN TOTAL UNIT (BUKAN KOMPONEN)
         let progressUnit = 0;
         for (let u in statusMapRekap) {
-            // Memberikan nilai 0.5 jika hanya salah satu yang selesai, 1 jika keduanya selesai
             if (statusMapRekap[u].indoor) progressUnit += 0.5;
             if (statusMapRekap[u].outdoor) progressUnit += 0.5;
         }
@@ -861,6 +969,7 @@
         let persentase = Math.round((progressUnit / totalSemuaUnit) * 100);
         if(persentase > 100) persentase = 100;
         
+        document.getElementById('targetProgressBar').style.width = `${persentase}%`;
         document.getElementById('targetStatusText').innerHTML = (progressUnit >= totalSemuaUnit) 
             ? `<span style="color: var(--success);">✨ TERCAPAI 100% (${progressUnit} / ${totalSemuaUnit} Unit)</span>` 
             : `<span style="color: #d97706;">🔄 BERPROSES: ${progressUnit} dari ${totalSemuaUnit} Unit (${persentase}%)</span>`;
@@ -868,13 +977,13 @@
         let idxRekap = 1;
         for (let lantai in masterAcGedungBaru) {
             let contentId = `rekap-lantai-${idxRekap}`; let btnId = `btn-${contentId}`;
-            let htmlRekap = `<div class="lantai-group-header" onclick="toggleLantai('${contentId}')"><span>🏢 ${lantai} (Rekap)</span><span class="toggle-btn-badge" id="${btnId}">▲ Tampilkan Data</span></div><div id="${contentId}" class="lantai-content-collapsible" style="margin-bottom: 8px;"><table style="width: 100%; border-collapse: collapse; font-size: 11px; border-radius: 8px; overflow: hidden; border: 1px solid var(--border-color); background: #fff;"><thead style="background: var(--bg-color); color: var(--primary);"><tr><th style="padding: 6px 8px; text-align: left; width: 60%;">Unit AC</th><th style="padding: 6px 8px; text-align: center; width: 20%;">Indoor</th><th style="padding: 6px 8px; text-align: center; width: 20%;">Outdoor</th></tr></thead><tbody>`;
+            let htmlRekap = `<div class="lantai-group-header" onclick="toggleLantai('${contentId}')"><span>🏢 ${lantai} (Rekap)</span><span class="toggle-btn-badge" id="${btnId}">▲ Tampilkan Data</span></div><div id="${contentId}" class="lantai-content-collapsible" style="margin-bottom: 8px;"><table style="width: 100%; border-collapse: collapse; font-size: 12px; border-radius: 8px; overflow: hidden; border: 1px solid var(--border-color); background: #fff;"><thead style="background: var(--bg-color); color: var(--primary);"><tr><th style="padding: 8px 10px; text-align: left; width: 60%;">Unit AC</th><th style="padding: 8px 10px; text-align: center; width: 20%;">Indoor</th><th style="padding: 8px 10px; text-align: center; width: 20%;">Outdoor</th></tr></thead><tbody>`;
 
             masterAcGedungBaru[lantai].forEach(unit => {
                 let key = `${lantai} - ${unit}`; let stat = statusMapRekap[key] || { indoor: false, outdoor: false };
                 let inCheck = stat.indoor ? '<span style="color: var(--success); font-weight: bold;">✔️ Tuntas</span>' : '<span style="color: var(--danger); font-weight: bold;">❌ Belum Tuntas</span>';
                 let outCheck = stat.outdoor ? '<span style="color: var(--success); font-weight: bold;">✔️ Tuntas</span>' : '<span style="color: var(--danger); font-weight: bold;">❌ Belum Tuntas</span>';
-                htmlRekap += `<tr style="border-top: 1px solid var(--border-color);"><td style="padding: 6px 8px;">${unit}</td><td style="padding: 6px 8px; text-align: center; background: ${stat.indoor ? '#f0fdf4' : '#fef2f2'};">${inCheck}</td><td style="padding: 6px 8px; text-align: center; background: ${stat.outdoor ? '#f0fdf4' : '#fef2f2'};">${outCheck}</td></tr>`;
+                htmlRekap += `<tr style="border-top: 1px solid var(--border-color);"><td style="padding: 8px 10px; font-weight:500;">${unit}</td><td style="padding: 8px 10px; text-align: center; background: ${stat.indoor ? '#f0fdf4' : '#fef2f2'};">${inCheck}</td><td style="padding: 8px 10px; text-align: center; background: ${stat.outdoor ? '#f0fdf4' : '#fef2f2'};">${outCheck}</td></tr>`;
             });
             htmlRekap += `</tbody></table></div>`; rekapContainer.innerHTML += htmlRekap; idxRekap++;
         }
@@ -910,20 +1019,20 @@
             let htmlRiwayatLantai = `<div class="lantai-group-header" onclick="toggleLantai('${detailContentId}')"><span>🏢 ${lantai} (${allUnits.length} Unit)</span><span class="toggle-btn-badge" id="${detailBtnId}">▲ Tampilkan Data</span></div><div id="${detailContentId}" class="lantai-content-collapsible">`;
 
             allUnits.forEach(data => {
-                let indoorHtml = data.indoorLogs.length > 0 ? data.indoorLogs.map(l => `<div style="background:#f8fafc; padding:6px 8px; margin-bottom:4px; border-radius:6px; border-left:3px solid var(--primary); font-size:11px;"><b>[${l.waktu}]</b> ${l.tindakan} <br>${formatKendalaHtml(l.keterangan)}</div>`).join('') : `<span style="color: var(--danger); font-size: 11px;">❌ Belum Tuntas</span>`;
-                let outdoorHtml = data.outdoorLogs.length > 0 ? data.outdoorLogs.map(l => `<div style="background:#fffbeb; padding:6px 8px; margin-bottom:4px; border-radius:6px; border-left:3px solid var(--accent); font-size:11px;"><b>[${l.waktu}]</b> ${l.tindakan} <br>${formatKendalaHtml(l.keterangan)}</div>`).join('') : `<span style="color: var(--danger); font-size: 11px;">❌ Belum Tuntas</span>`;
-                let fotoHtml = data.fotos.length > 0 ? `<div style="margin-top: 6px; display: flex; gap: 6px; flex-wrap: wrap;">${data.fotos.map(f => generateFotoElement(f)).join('')}</div>` : `<div style="font-size: 10px; color: var(--text-muted); margin-top: 4px; font-style: italic;">[Tidak ada foto]</div>`;
+                let indoorHtml = data.indoorLogs.length > 0 ? data.indoorLogs.map(l => `<div style="background:#f8fafc; padding:8px 10px; margin-bottom:6px; border-radius:6px; border-left:3px solid var(--primary); font-size:11.5px;"><b>[${l.waktu}]</b> ${l.tindakan} <br>${formatKendalaHtml(l.keterangan)}</div>`).join('') : `<span style="color: var(--danger); font-size: 11px; font-weight:700;">❌ Belum Tuntas</span>`;
+                let outdoorHtml = data.outdoorLogs.length > 0 ? data.outdoorLogs.map(l => `<div style="background:#fffbeb; padding:8px 10px; margin-bottom:6px; border-radius:6px; border-left:3px solid var(--accent); font-size:11.5px;"><b>[${l.waktu}]</b> ${l.tindakan} <br>${formatKendalaHtml(l.keterangan)}</div>`).join('') : `<span style="color: var(--danger); font-size: 11px; font-weight:700;">❌ Belum Tuntas</span>`;
+                let fotoHtml = data.fotos.length > 0 ? `<div style="margin-top: 8px; display: flex; gap: 8px; flex-wrap: wrap;">${data.fotos.map(f => generateFotoElement(f)).join('')}</div>` : `<div style="font-size: 11px; color: var(--text-muted); margin-top: 4px; font-style: italic;">[Tidak ada foto]</div>`;
 
                 let isTuntas = (data.indoorLogs.length > 0 && data.outdoorLogs.length > 0);
                 let adaProgres = (data.indoorLogs.length > 0 || data.outdoorLogs.length > 0);
                 
                 let badgeTuntas = isTuntas 
-                    ? `<span style="background: var(--success); color: white; padding: 3px 8px; border-radius: 9999px; font-size: 10px; font-weight: 700;">✔️ Tuntas</span>` 
+                    ? `<span style="background: var(--success); color: white; padding: 4px 10px; border-radius: 9999px; font-size: 10px; font-weight: 800;">✔️ Tuntas</span>` 
                     : (adaProgres 
-                        ? `<span style="background: var(--accent); color: white; padding: 3px 8px; border-radius: 9999px; font-size: 10px; font-weight: 700;">⚠️ Belum Tuntas</span>` 
-                        : `<span style="background: var(--danger); color: white; padding: 3px 8px; border-radius: 9999px; font-size: 10px; font-weight: 700;">✖️ Belum Tuntas</span>`);
+                        ? `<span style="background: var(--accent); color: white; padding: 4px 10px; border-radius: 9999px; font-size: 10px; font-weight: 800;">⚠️ Belum Tuntas</span>` 
+                        : `<span style="background: var(--danger); color: white; padding: 4px 10px; border-radius: 9999px; font-size: 10px; font-weight: 800;">✖️ Belum Tuntas</span>`);
 
-                htmlRiwayatLantai += `<div class="history-card"><div class="history-header"><span>🔧 ${data.unitName}</span>${badgeTuntas}</div><div class="log-section"><b>🔵 Riwayat Indoor:</b><br><div style="margin-top: 4px;">${indoorHtml}</div></div><div class="log-section" style="margin-top:8px;"><b>🟠 Riwayat Outdoor:</b><br><div style="margin-top: 4px;">${outdoorHtml}</div></div><div style="margin-top:8px; font-size: 11px;"><b>📸 Bukti Foto:</b>${fotoHtml}</div></div>`;
+                htmlRiwayatLantai += `<div class="history-card"><div class="history-header"><span>🔧 ${data.unitName}</span>${badgeTuntas}</div><div class="log-section"><b>🔵 Riwayat Indoor:</b><br><div style="margin-top: 4px;">${indoorHtml}</div></div><div class="log-section" style="margin-top:10px;"><b>🟠 Riwayat Outdoor:</b><br><div style="margin-top: 4px;">${outdoorHtml}</div></div><div style="margin-top:10px; font-size: 11.5px;"><b>📸 Bukti Foto:</b>${fotoHtml}</div></div>`;
             });
 
             htmlRiwayatLantai += `</div>`; historyContainer.innerHTML += htmlRiwayatLantai; idxDetail++;
@@ -950,7 +1059,7 @@
         globalData.forEach(item => { if (item.unitAc && item.unitAc.includes(targetKey)) historyUnit.push(item); });
         
         if (historyUnit.length === 0) {
-            container.innerHTML = `<div class="history-card" style="text-align: center; padding: 20px;"><p style="color: var(--text-muted); font-weight: 600; margin: 0; font-size: 12px;">ℹ️ Belum ada riwayat untuk <b>${unit} (${lantai})</b>.</p></div>`; return;
+            container.innerHTML = `<div class="history-card" style="text-align: center; padding: 24px;"><p style="color: var(--text-muted); font-weight: 600; margin: 0; font-size: 12px;">ℹ️ Belum ada riwayat untuk <b>${unit} (${lantai})</b>.</p></div>`; return;
         }
 
         let groupedByMonth = {};
@@ -990,11 +1099,11 @@
             }
 
             if (item.itemIndoor && item.itemIndoor !== "Tidak ada") {
-                groupedByMonth[monthKey].indoorLogs.push(`<div style="margin-bottom: 4px;"><span style="font-size:9px; color:var(--text-muted);">${tglWaktuStr}</span><br>${item.itemIndoor}</div>`);
+                groupedByMonth[monthKey].indoorLogs.push(`<div style="margin-bottom: 6px;"><span style="font-size:10px; color:var(--text-muted);">${tglWaktuStr}</span><br>${item.itemIndoor}</div>`);
                 if (item.itemIndoor.includes("Error")) groupedByMonth[monthKey].hasKendala = true;
             }
             if (item.itemOutdoor && item.itemOutdoor !== "Tidak ada") {
-                groupedByMonth[monthKey].outdoorLogs.push(`<div style="margin-bottom: 4px;"><span style="font-size:9px; color:var(--text-muted);">${tglWaktuStr}</span><br>${item.itemOutdoor}</div>`);
+                groupedByMonth[monthKey].outdoorLogs.push(`<div style="margin-bottom: 6px;"><span style="font-size:10px; color:var(--text-muted);">${tglWaktuStr}</span><br>${item.itemOutdoor}</div>`);
                 if (item.itemOutdoor.includes("Error")) groupedByMonth[monthKey].hasKendala = true;
             }
 
@@ -1003,7 +1112,7 @@
             }
         });
 
-        let html = `<div class="history-card" style="background: #f0f9ff; border-color: #bae6fd;"><div style="font-size: 14px; font-weight: 800; color: var(--primary);">🏢 ${lantai} — 🔧 ${unit}</div><div style="font-size: 11px; color: #0369a1; font-weight: 600; margin-top: 2px;">Total Penanganan: <b>${historyUnit.length} Laporan Pekerjaan</b></div></div><h4 style="color: var(--primary); font-size: 13px; font-weight: 800; margin-top: 16px; margin-bottom: 8px;">📜 Kronologi Penanganan Bulanan:</h4>`;
+        let html = `<div class="history-card" style="background: #f0f9ff; border-color: #bae6fd;"><div style="font-size: 15px; font-weight: 800; color: var(--primary);">🏢 ${lantai} — 🔧 ${unit}</div><div style="font-size: 12px; color: #0369a1; font-weight: 600; margin-top: 4px;">Total Penanganan: <b>${historyUnit.length} Laporan Pekerjaan</b></div></div><h4 style="color: var(--primary); font-size: 13px; font-weight: 800; margin-top: 18px; margin-bottom: 10px;">📜 Kronologi Penanganan Bulanan:</h4>`;
 
         let sortedMonths = Object.keys(groupedByMonth).sort((a, b) => b.localeCompare(a));
 
@@ -1012,28 +1121,28 @@
             let borderStyle = data.hasKendala ? 'border-left: 4px solid var(--danger);' : 'border-left: 4px solid var(--success);';
             let badgeCategory = data.hasKendala ? `<span class="badge-status" style="background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5;">⚠️ ADA KENDALA / ERROR</span>` : `<span class="badge-status badge-clear">✔️ PERAWATAN RUTIN / AMAN</span>`;
 
-            let indoorHtml = data.indoorLogs.length > 0 ? data.indoorLogs.join('') : `<span style="color: var(--text-muted); font-style: italic; font-size: 10px;">Tidak ada servis indoor di bulan ini.</span>`;
-            let outdoorHtml = data.outdoorLogs.length > 0 ? data.outdoorLogs.join('') : `<span style="color: var(--text-muted); font-style: italic; font-size: 10px;">Tidak ada servis outdoor di bulan ini.</span>`;
+            let indoorHtml = data.indoorLogs.length > 0 ? data.indoorLogs.join('') : `<span style="color: var(--text-muted); font-style: italic; font-size: 11px;">Tidak ada servis indoor di bulan ini.</span>`;
+            let outdoorHtml = data.outdoorLogs.length > 0 ? data.outdoorLogs.join('') : `<span style="color: var(--text-muted); font-style: italic; font-size: 11px;">Tidak ada servis outdoor di bulan ini.</span>`;
             
             let kendalaHtml = data.hasKendala 
-                ? `<div style="background:#fef2f2; border: 1px solid #fecaca; padding:8px; border-radius:6px; font-size:11px; color:#991b1b; margin-top: 8px;"><b>⚠️ Catatan Masalah:</b><br><div style="margin-top:2px;">${data.keteranganList.join('<br>')}</div></div>` 
-                : `<div style="background:#f0fdf4; border: 1px solid #bbf7d0; padding:8px; border-radius:6px; font-size:11px; color:var(--success); margin-top: 8px;"><b>✅ Catatan Masalah:</b> <span style="font-weight:600;">Aman (Clear)</span></div>`;
+                ? `<div style="background:#fef2f2; border: 1px solid #fecaca; padding:10px; border-radius:8px; font-size:11.5px; color:#991b1b; margin-top: 10px;"><b>⚠️ Catatan Masalah:</b><br><div style="margin-top:4px;">${data.keteranganList.join('<br>')}</div></div>` 
+                : `<div style="background:#f0fdf4; border: 1px solid #bbf7d0; padding:10px; border-radius:8px; font-size:11.5px; color:var(--success); margin-top: 10px;"><b>✅ Catatan Masalah:</b> <span style="font-weight:600;">Aman (Clear)</span></div>`;
             
-            let fotoHtml = data.fotos.length > 0 ? `<div style="margin-top:8px; display:flex; gap:6px; flex-wrap:wrap;">${data.fotos.map(f => generateFotoElement(f)).join('')}</div>` : '';
+            let fotoHtml = data.fotos.length > 0 ? `<div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">${data.fotos.map(f => generateFotoElement(f)).join('')}</div>` : '';
 
             html += `<div class="history-card" style="${borderStyle}">
                 <div class="history-header">
                     <span>📅 PERIODE: ${data.monthName.toUpperCase()}</span>
                     ${badgeCategory}
                 </div>
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
-                    <div style="background:#f8fafc; padding:8px; border-radius:6px; border:1px solid var(--border-color);">
-                        <b style="color:var(--primary); font-size:11px;">🔵 Indoor:</b>
-                        <div style="font-size:11px; font-weight:600; margin-top:4px;">${indoorHtml}</div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div style="background:#f8fafc; padding:10px; border-radius:8px; border:1px solid var(--border-color);">
+                        <b style="color:var(--primary); font-size:11.5px;">🔵 Indoor:</b>
+                        <div style="font-size:11.5px; font-weight:600; margin-top:6px;">${indoorHtml}</div>
                     </div>
-                    <div style="background:#fffbeb; padding:8px; border-radius:6px; border:1px solid #fde68a;">
-                        <b style="color:var(--accent); font-size:11px;">🟠 Outdoor:</b>
-                        <div style="font-size:11px; font-weight:600; margin-top:4px;">${outdoorHtml}</div>
+                    <div style="background:#fffbeb; padding:10px; border-radius:8px; border:1px solid #fde68a;">
+                        <b style="color:var(--accent); font-size:11.5px;">🟠 Outdoor:</b>
+                        <div style="font-size:11.5px; font-weight:600; margin-top:6px;">${outdoorHtml}</div>
                     </div>
                 </div>
                 ${kendalaHtml}
@@ -1153,7 +1262,6 @@
             });
         });
 
-        // PERHITUNGAN TARGET PRINT PDF BERDASARKAN UNIT
         let progressUnit = 0;
         for (let u in statusMapRekap) {
             if (statusMapRekap[u].indoor) progressUnit += 0.5;
